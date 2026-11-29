@@ -7,6 +7,6 @@
   "heroAlt": "The DOGEAR issue for 26 October to 1 November 2026 on an XTEINK X4, showing the cover, and an XTEINK X4 Pro, showing the QR code for the full edition.",
   "status": "active",
   "order": 1,
-  "featured": true,
+  "featured": false,
   "draft": false
 }

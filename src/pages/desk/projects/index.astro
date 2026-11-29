@@ -10,11 +10,15 @@ import MediaPlaceholder from '../../../components/MediaPlaceholder.astro';
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
+// The single pinned project (if any) leads as a full-width feature; the rest
+// keep the existing grid in their editorial order.
+const featured = projects.find((p) => p.data.featured);
+const rest = projects.filter((p) => p !== featured);
 ---
 
 <BaseLayout
   title="Projects — Independent Apps & Experiments | Archieval Mariano"
-  description="Independent applications, utilities, and experiments, including GOTO, DOGEAR, ON POINT, and Tools for XTEINK X4 and X4 Pro running CrossPoint Reader. Device support varies."
+  description="Independent applications, utilities, and experiments, including Taya, a bill-splitting web app, and GOTO, DOGEAR, ON POINT, and Tools for XTEINK X4 and X4 Pro running CrossPoint Reader. Device support varies."
 >
   <section class="wrap page-head">
     <p class="page-head__chapter"><span>Desk</span>Projects</p>
@@ -30,9 +34,50 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
   </div>
 
   <div class="wrap desk">
+    {
+      featured && (
+        <article class="desk-feature">
+          <a class="desk-feature__link" href={`/desk/${featured.data.slug}/`}>
+            <div class="desk-feature__media">
+              {featured.data.heroImage ? (
+                <Image
+                  src={featured.data.heroImage}
+                  alt={featured.data.heroAlt ?? ''}
+                  widths={[360, 560, 760]}
+                  sizes="(max-width: 48rem) 88vw, 340px"
+                  format="webp"
+                  quality={78}
+                />
+              ) : (
+                <MediaPlaceholder label={featured.data.name} />
+              )}
+            </div>
+            <div class="desk-feature__body">
+              <h2 class="desk-feature__name">{featured.data.name}</h2>
+              {(featured.data.summary ?? [featured.data.purpose]).map((para) => (
+                <p
+                  class="desk-feature__summary"
+                  set:html={para
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace('A fair share.', '<em>A fair share.</em>')}
+                />
+              ))}
+              <ul class="desk-panel__facts">
+                {featured.data.facts.map((fact) => (
+                  <li>{fact}</li>
+                ))}
+              </ul>
+              <span class="desk-panel__cta">View project →</span>
+            </div>
+          </a>
+        </article>
+      )
+    }
+
     <ul class="desk__list">
       {
-        projects.map((project) => (
+        rest.map((project) => (
           <li class="desk-panel">
             <a class="desk-panel__link" href={`/desk/${project.data.slug}/`}>
               <div class="desk-panel__media">
@@ -67,8 +112,9 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
     </ul>
 
     <p class="desk__context">
-      The current projects run on CrossPoint Reader, an open firmware for XTEINK e-ink
-      readers. Each project page covers its own downloads and installation.
+      Taya runs in the browser. The other current projects run on CrossPoint Reader, an
+      open firmware for XTEINK e-ink readers, and each of their pages covers its own
+      downloads and installation.
     </p>
   </div>
 </BaseLayout>
@@ -135,6 +181,63 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
   .desk {
     padding-top: var(--space-lg);
     padding-bottom: var(--space-xxl);
+  }
+
+  /* Featured project: one full-width panel in the same heavy-rule language as
+     the grid below. It owns the top and side rules; the grid's top rule then
+     serves as the divider between the two, so no border is doubled. */
+  .desk-feature {
+    border: var(--heavy-rule);
+    border-bottom: 0;
+  }
+
+  .desk-feature__link {
+    display: grid;
+    grid-template-columns: minmax(10rem, 19rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .desk-feature__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .desk-feature__name {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .desk-feature__summary {
+    max-width: 40rem;
+    margin: var(--space-sm) 0 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .desk-feature__summary:first-of-type {
+    margin-top: var(--space-md);
+  }
+
+  .desk-feature .desk-panel__facts {
+    max-width: 40rem;
+  }
+
+  .desk-feature__link:hover .desk-feature__name,
+  .desk-feature__link:hover .desk-panel__cta {
+    color: var(--accent);
   }
 
   .desk__list {
@@ -245,11 +348,15 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
     .page-head__chapter {
       grid-row: auto;
     }
-    .desk-panel__link {
+    .desk-panel__link,
+    .desk-feature__link {
       grid-template-columns: 1fr;
     }
     .desk-panel__media {
       max-width: 11rem;
+    }
+    .desk-feature__media {
+      max-width: 15rem;
     }
   }
 </style>

@@ -120,7 +120,8 @@ type Row = {
 // Projects: data-driven featured project.
 const eligibleProjects = projects.filter((p) => p.data.homepage && p.data.heroImage); // sorted by `order`
 const featuredProject = eligibleProjects.find((p) => p.data.featured) ?? eligibleProjects[0];
-const onPointProject = eligibleProjects.find((p) => p.data.slug === 'on-point' && p !== featuredProject);
+// The homepage shows exactly two projects: the pinned one, then DOGEAR.
+const secondProject = eligibleProjects.find((p) => p.data.slug === 'dogear' && p !== featuredProject);
 
 // Optional presentation hints, used only if one of these projects becomes the
 // featured one: frame an existing, unmodified photograph to its screen (crop
@@ -212,7 +213,7 @@ const rows: Row[] = [
     href: '/desk/projects/',
     linkLabel: 'All projects',
     featured: projectFeature(featuredProject),
-    additional: projectFeature(onPointProject),
+    additional: projectFeature(secondProject),
   },
 ];
 for (const c of deskCollections) {

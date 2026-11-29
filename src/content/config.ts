@@ -74,6 +74,9 @@ const projects = defineCollection({
       subtitle: z.string().optional(),
       slug: z.string(), // landing page lives at /desk/{slug}/
       purpose: z.string(),
+      // Optional longer summary, shown only when the project is the featured
+      // (full-width) entry on the PROJECTS index.
+      summary: z.array(z.string()).optional(),
       facts: z.array(z.string()).default([]),
       heroImage: image().optional(),
       heroAlt: z.string().optional(),
