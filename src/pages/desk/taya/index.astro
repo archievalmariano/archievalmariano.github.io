@@ -75,7 +75,7 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
     </header>
 
     <figure class="ty__hero">
-      <div class="ty__screens" role="region" aria-label="Taya screens" tabindex="0">
+      <div class="ty__screens" role="region" aria-label="Taya screens" tabindex="0" data-scroll-focus>
         <div class="ty__screen ty__screen--tall">
           <div class="ty__frame">
             <Image
@@ -119,6 +119,7 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
           <p class="ty__screen-label">Who pays whom</p>
         </div>
       </div>
+      <p class="ty__swipe" aria-hidden="true">Scroll sideways for all three screens <span>→</span></p>
       <figcaption>
         Taya on a phone: a reunion dinner for six, from the dishes people shared to who pays
         whom. The names and amounts are fictional.
@@ -161,7 +162,7 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
       </p>
 
       <figure class="ty__sheet-fig">
-        <div class="ty__sheet-scroll" role="region" aria-label="Illustrative spreadsheet" tabindex="0">
+        <div class="ty__sheet-scroll" role="region" aria-label="Illustrative spreadsheet" tabindex="0" data-scroll-focus>
           <table class="ty__sheet">
             <thead>
               <tr class="ty__sheet-letters" aria-hidden="true">
@@ -434,6 +435,22 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
   </article>
 </BaseLayout>
 
+<script>
+  // Scroll regions are keyboard-focusable in the markup, so they stay
+  // accessible without JavaScript. Here the focus stop is kept only while a
+  // region actually overflows (for example, the hero strip on narrow screens).
+  const regions = document.querySelectorAll<HTMLElement>('[data-scroll-focus]');
+  const sync = (el: HTMLElement) => {
+    if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0');
+    else if (document.activeElement !== el) el.removeAttribute('tabindex');
+  };
+  const observer = new ResizeObserver((entries) => entries.forEach((e) => sync(e.target as HTMLElement)));
+  regions.forEach((el) => {
+    sync(el);
+    observer.observe(el);
+  });
+</script>
+
 <style>
   .ty {
     max-width: 62rem;
@@ -550,6 +567,9 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
     font-size: var(--step--1);
     line-height: 1.45;
     color: var(--ink-faint);
+  }
+  .ty__swipe {
+    display: none;
   }
   .ty__hero figcaption {
     max-width: 52rem;
@@ -794,6 +814,18 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
     .ty__screen {
       flex: 0 0 78%;
       scroll-snap-align: start;
+    }
+    /* With the next screen already peeking in, a quiet line confirms the strip
+       scrolls. It is hidden from assistive technology, which gets the
+       labelled, focusable region instead. */
+    .ty__swipe {
+      display: block;
+      margin: var(--space-xs) 0 0;
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
     }
     .ty__records {
       grid-template-columns: 1fr;
