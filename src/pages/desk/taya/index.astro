@@ -439,6 +439,8 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
   // Scroll regions are keyboard-focusable in the markup, so they stay
   // accessible without JavaScript. Here the focus stop is kept only while a
   // region actually overflows (for example, the hero strip on narrow screens).
+  // A focused region keeps its stop through a resize and is re-checked once
+  // focus leaves it.
   const regions = document.querySelectorAll<HTMLElement>('[data-scroll-focus]');
   const sync = (el: HTMLElement) => {
     if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0');
@@ -448,6 +450,7 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
   regions.forEach((el) => {
     sync(el);
     observer.observe(el);
+    el.addEventListener('blur', () => sync(el));
   });
 </script>
 
