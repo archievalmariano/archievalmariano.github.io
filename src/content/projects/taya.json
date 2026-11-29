@@ -1,0 +1,17 @@
+{
+  "name": "Tayâ!",
+  "subtitle": "Who owes what to whom.",
+  "slug": "taya",
+  "purpose": "A bill-splitting tool built for the way we actually share expenses, from a simple lunch to an entire trip.",
+  "summary": [
+    "What began as a spreadsheet for splitting restaurant bills became a standalone web application built around a simple principle: everyone should pay their fair share.",
+    "The application is accompanied by an illustrated guide to splitting everyday expenses titled A fair share."
+  ],
+  "facts": ["Independent product", "Released November 2026", "Browser-local, no account"],
+  "heroImage": "../../assets/taya/taya-thumb.jpg",
+  "heroAlt": "The Taya home screen with its wordmark and a Start a split button, above a Who pays whom summary listing four payments to Melissa.",
+  "status": "active",
+  "order": 0,
+  "featured": true,
+  "draft": false
+}

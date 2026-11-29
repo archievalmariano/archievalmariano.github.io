@@ -1,0 +1,817 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+// App screenshots: approved release assets from the A fair share. production
+// artifact (synthetic data, fictionalized colleagues). The site is light-only
+// by design (global.css), so only the light captures are used.
+import itemsLight from '../../../assets/taya/app/c2-items-total-light.webp';
+import personLight from '../../../assets/taya/app/c7-person-top-light.webp';
+import settleLight from '../../../assets/taya/app/c8-settle-light.webp';
+import stagesLight from '../../../assets/taya/app/c3-stages-light.webp';
+import matchLight from '../../../assets/taya/app/c3-match-light.webp';
+import abroadLight from '../../../assets/taya/app/c9-combined-light.webp';
+
+// Guide imagery: captured from the live guide in an isolated browser.
+import guideHome from '../../../assets/taya/guide/guide-landing-desktop.jpg';
+import guideReceipt from '../../../assets/taya/guide/guide-receipt.jpg';
+import guideFlow from '../../../assets/taya/guide/guide-flow-several.jpg';
+
+import ogImage from '../../../assets/taya/taya-og.jpg';
+
+const APP = 'https://taya.archievalmariano.com/';
+const GUIDE = 'https://guide.taya.archievalmariano.com/';
+
+// Illustrative spreadsheet reconstruction. Every name and figure is synthetic:
+// one à la carte dinner, a 50% card promotion, then a 10% service charge.
+// The arithmetic is exact to the centavo; each row's shares sum to its total.
+const sheetPeople = ['Bea', 'Carlo', 'Dani', 'Eli'];
+type SheetRow = { label: string; total: string; cells: string[]; kind?: 'sum' | 'adjust' | 'result' };
+const sheet: SheetRow[] = [
+  { label: 'Ribeye steak', total: '1,200.00', cells: ['1,200.00', '', '', ''] },
+  { label: 'Truffle fries (shared)', total: '360.00', cells: ['120.00', '120.00', '120.00', ''] },
+  { label: 'Carbonara', total: '480.00', cells: ['', '480.00', '', ''] },
+  { label: 'Chicken inasal', total: '420.00', cells: ['', '', '420.00', ''] },
+  { label: 'Caesar salad', total: '390.00', cells: ['', '', '', '390.00'] },
+  { label: 'Iced tea × 4', total: '300.00', cells: ['75.00', '75.00', '75.00', '75.00'] },
+  { label: 'Subtotal', total: '3,150.00', cells: ['1,395.00', '675.00', '615.00', '465.00'], kind: 'sum' },
+  { label: 'Card promo 50%', total: '−1,575.00', cells: ['−697.50', '−337.50', '−307.50', '−232.50'], kind: 'adjust' },
+  { label: 'Service charge 10%', total: '157.50', cells: ['69.75', '33.75', '30.75', '23.25'], kind: 'adjust' },
+  { label: 'Share', total: '1,732.50', cells: ['767.25', '371.25', '338.25', '255.75'], kind: 'sum' },
+  { label: 'Paid', total: '1,732.50', cells: ['1,732.50', '', '', ''] },
+  { label: 'Owes Bea', total: '965.25', cells: ['', '371.25', '338.25', '255.75'], kind: 'result' },
+];
+const sheetCols = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+const records = [
+  { label: 'Receipt', text: 'What the restaurant charged' },
+  { label: 'Responsibility', text: 'What each person is responsible for' },
+  { label: 'Funding', text: 'Who actually paid' },
+  { label: 'Settlement', text: 'Who needs to pay whom afterward' },
+];
+
+const shotSizes = '(max-width: 40rem) 80vw, 24rem';
+---
+
+<BaseLayout
+  title="Tayâ! Who owes what to whom. | Archieval Mariano"
+  description="From a personal spreadsheet to a browser-local bill-splitting tool, built around the principle of fairness."
+  ogImage={ogImage}
+  ogImageAlt="The Taya wordmark beside a Who pays whom summary of four payments."
+>
+  <article class="wrap ty">
+    <p class="ty__back"><a href="/desk/">&larr; Desk</a></p>
+
+    <header class="ty__head">
+      <p class="eyebrow">Project</p>
+      <h1>Tayâ!</h1>
+      <p class="ty__tagline">Who owes what to whom.</p>
+      <p class="ty__lede">A bill-splitting tool built for the way we actually share expenses.</p>
+      <p class="ty__meta">Independent product · November 2026</p>
+      <p class="ty__actions">
+        <a class="ty__btn ty__btn--primary" href={APP} target="_blank" rel="noopener">Open Taya <span aria-hidden="true">↗</span></a>
+        <a class="ty__btn" href={GUIDE} target="_blank" rel="noopener">Read the guide <span aria-hidden="true">↗</span></a>
+      </p>
+    </header>
+
+    <figure class="ty__hero">
+      <div class="ty__screens" role="region" aria-label="Taya screens" tabindex="0">
+        <div class="ty__screen ty__screen--tall">
+          <div class="ty__frame">
+            <Image
+              src={itemsLight}
+              format="webp"
+              quality={82}
+              loading="eager"
+              widths={[320, 480, 780]}
+              sizes={shotSizes}
+              alt="Two items in a Taya split: iced tea at ₱75.00 times four, shared by Anna, Melissa, Sawyer and Camella, and beer at ₱110.00 times two, shared by Adrian and Ranzel. The items total ₱3,650.00."
+            />
+          </div>
+          <p class="ty__screen-label">Items, and who shared them</p>
+        </div>
+        <div class="ty__screen">
+          <div class="ty__frame">
+            <Image
+              src={personLight}
+              format="webp"
+              quality={82}
+              loading="eager"
+              widths={[320, 480, 780]}
+              sizes={shotSizes}
+              alt="Sawyer’s share of Reunion night in Taya: ₱550.00, made up of ₱220.00 for their own food and ₱330.00 for their share of shared dishes."
+            />
+          </div>
+          <p class="ty__screen-label">One person’s share</p>
+        </div>
+        <div class="ty__screen">
+          <div class="ty__frame ty__frame--trim">
+            <Image
+              src={settleLight}
+              format="webp"
+              quality={82}
+              loading="eager"
+              widths={[320, 480, 780]}
+              sizes={shotSizes}
+              alt="Taya’s Who pays whom summary: four payments and ₱3,080.00 changing hands, with Anna (with Adrian), Ranzel, Camella and Sawyer each paying Melissa."
+            />
+          </div>
+          <p class="ty__screen-label">Who pays whom</p>
+        </div>
+      </div>
+      <figcaption>
+        Taya on a phone: a reunion dinner for six, from the dishes people shared to who pays
+        whom. The names and amounts are fictional.
+      </figcaption>
+    </figure>
+
+    <section class="ty__section">
+      <h2>Why Taya?</h2>
+      <p>
+        In Filipino, the <em lang="fil">taya</em> is the one who puts the money forward. Sometimes,
+        it’s a treat. Other times, it’s simply a matter of paying now and collecting from everyone later.
+      </p>
+      <p>
+        The distinction matters. Paying for someone isn’t necessarily the same as paying on their behalf.
+      </p>
+      <p>It’s also short, familiar, and, at least to my ears, rather catchy.</p>
+    </section>
+
+    <hr class="rule" />
+    <section class="ty__section">
+      <h2>It started with a spreadsheet.</h2>
+      <p>
+        My colleagues and I had developed a habit of exploring restaurants offering credit card
+        dining promotions, particularly those that took 50% off the bill.
+      </p>
+      <p>
+        These promotions often applied to à la carte orders rather than group meals. Someone would
+        order a steak, a few people would share the fries, and someone else would order something
+        entirely different.
+      </p>
+      <p>
+        The receipt told us how much we had paid as a group, but not necessarily how much each of us owed.
+      </p>
+      <p>I was usually the person who worked that out. I quite enjoyed doing it.</p>
+      <p>
+        So I made a spreadsheet. Over time, it grew to accommodate the different ways we ordered,
+        shared, and paid for things. What began as a way of dividing restaurant bills eventually had
+        to account for multiple discounts, contributions, different payers, and expenses across an
+        entire outing.
+      </p>
+
+      <figure class="ty__sheet-fig">
+        <div class="ty__sheet-scroll" role="region" aria-label="Illustrative spreadsheet" tabindex="0">
+          <table class="ty__sheet">
+            <thead>
+              <tr class="ty__sheet-letters" aria-hidden="true">
+                <td class="ty__sheet-corner"></td>
+                {sheetCols.map((c) => <td>{c}</td>)}
+              </tr>
+              <tr>
+                <td class="ty__sheet-num" aria-hidden="true">1</td>
+                <th scope="col">Item</th>
+                <th scope="col" class="num">Price</th>
+                {sheetPeople.map((p) => <th scope="col" class="num">{p}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                sheet.map((row, i) => (
+                  <tr class={row.kind ? `is-${row.kind}` : undefined}>
+                    <td class="ty__sheet-num" aria-hidden="true">{i + 2}</td>
+                    <th scope="row">{row.label}</th>
+                    <td class="num">{row.total}</td>
+                    {row.cells.map((c) => <td class="num">{c}</td>)}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          An illustrative reconstruction of the kind of spreadsheet Taya grew out of. The names and
+          figures are synthetic, and this is not the original workbook.
+        </figcaption>
+      </figure>
+    </section>
+
+    <hr class="rule" />
+    <section class="ty__section">
+      <h2>Fairness, not frugality.</h2>
+      <p>It wasn’t really about the money. It was about fairness.</p>
+      <p>
+        If you were the one fronting the payment, you shouldn’t end up losing money simply because
+        you volunteered to pay. Nor should you end up gaining anything from the people you ate with.
+      </p>
+      <p>
+        Rounding up or down by a few pesos might not matter once or twice. But when you’re regularly
+        eating out with the same group of people, I think there’s something to be said for getting
+        the numbers right.
+      </p>
+      <p>Of course, what’s fair isn’t necessarily what’s equal.</p>
+      <p>
+        You might agree to divide everything evenly, pay only for what you ordered, or treat someone
+        who’s celebrating their birthday. You might decide to share the savings from a dining
+        promotion or let someone keep a discount they’re entitled to.
+      </p>
+      <p>I wanted Taya to accommodate those decisions rather than make them for you.</p>
+    </section>
+
+    <hr class="rule" />
+    <section class="ty__section">
+      <h2>Easy on the surface. Accountable underneath.</h2>
+      <p>
+        The challenge in turning the spreadsheet into an application was keeping the flexibility
+        without carrying over the complexity.
+      </p>
+      <p>
+        Splitting a simple lunch should take very little effort. The more complicated options should
+        be there when you need them, not when you don’t.
+      </p>
+      <p>
+        Underneath, however, Taya keeps several things distinct: what the restaurant charged, what
+        each person is responsible for, who actually paid, and who needs to pay whom afterward.
+      </p>
+
+      <ol class="ty__records" aria-label="The four records Taya keeps distinct">
+        {
+          records.map((r, i) => (
+            <li>
+              <span class="ty__records-num" aria-hidden="true">{i + 1}</span>
+              <span class="ty__records-label">{r.label}</span>
+              <span class="ty__records-text">{r.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p>This allows it to account for situations that aren’t quite as simple as dividing a total:</p>
+      <ul class="ty__list">
+        <li>Dishes shared by some, but not all, of the people at the table.</li>
+        <li>Dining promotions, service charges, and Senior Citizen and PWD discounts.</li>
+        <li>Contributions, treats, and payments made using more than one card.</li>
+        <li>Dinner, drinks, and the ride home, settled together rather than separately.</li>
+        <li>People who prefer to combine their payments.</li>
+        <li>Expenses abroad, including the differences between estimated exchange rates and actual card charges.</li>
+      </ul>
+      <p>
+        Throughout all of this, the receipt remains an important reference. If the numbers don’t
+        match what was actually paid, Taya makes that discrepancy visible rather than quietly
+        adjusting everyone’s share to make the total work.
+      </p>
+      <p>Even rounding differences are accounted for, down to the smallest unit of the currency.</p>
+
+      <div class="ty__gallery">
+        <div class="ty__gallery-col">
+          <figure>
+            <div class="ty__frame">
+              <Image
+                src={stagesLight}
+                format="webp"
+                quality={82}
+                widths={[320, 480, 652]}
+                sizes="(max-width: 40rem) 92vw, 22rem"
+                alt="Taya’s adjustment stages: a gross of ₱4,480.00, a 50% card promo capped at ₱2,000.00 that brings it to ₱2,480.00, then a ₱400.00 service charge for ₱2,880.00."
+              />
+            </div>
+            <figcaption>A dining promotion and a service charge, applied in order.</figcaption>
+          </figure>
+          <figure>
+            <div class="ty__frame">
+              <Image
+                src={matchLight}
+                format="webp"
+                quality={82}
+                widths={[320, 480, 716]}
+                sizes="(max-width: 40rem) 92vw, 22rem"
+                alt="A Taya receipt check reading Everything matches: ₱2,880.00 calculated and ₱2,880.00 paid."
+              />
+            </div>
+            <figcaption>The calculated total, checked against what was paid.</figcaption>
+          </figure>
+        </div>
+        <figure>
+          <div class="ty__frame">
+            <Image
+              src={abroadLight}
+              format="webp"
+              quality={82}
+              widths={[320, 480, 716]}
+                sizes="(max-width: 40rem) 92vw, 22rem"
+              alt="Taya settling a trip abroad: each debt stays in its own currency, and SGD bills paid in PHP are converted at the final charges entered. Adrian pays Anna ₱1,485.00 and Ciarra ₱690.00."
+            />
+          </div>
+          <figcaption>A trip abroad, converted at the final card charges rather than a guessed rate.</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        You shouldn’t need to understand the calculations underneath to use Taya. But you should be
+        able to see how your share came together.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="ty__section">
+      <h2>Your expenses stay yours.</h2>
+      <p>
+        There’s no account to create, no subscription to maintain, and no central database of what
+        you and your friends ordered for dinner.
+      </p>
+      <p>
+        Taya saves your splits in your browser on your device. You can share the calculated
+        settlement with your companions as text through your preferred messaging app.
+      </p>
+      <p>
+        That simplicity comes with a trade-off. Your saved splits don’t automatically follow you
+        across browsers or devices, and clearing your browser data can remove them.
+      </p>
+      <p>
+        For something that began as a personal tool, keeping it personal felt like a reasonable
+        place to start.
+      </p>
+    </section>
+
+    <section class="ty__guide" aria-labelledby="fair-share">
+      <header class="ty__guide-head">
+        <p class="ty__guide-kicker">Companion guide</p>
+        <h2 id="fair-share">A fair share.</h2>
+        <p class="ty__guide-dek">From splitting a simple lunch to settling a whole trip.</p>
+      </header>
+      <div class="ty__guide-body">
+        <p>
+          As Taya grew, I realized that explaining how to use it through a list of features
+          wouldn’t necessarily be very helpful.
+        </p>
+        <p>
+          Most people don’t approach a bill wondering which calculation method to use. They approach
+          it wondering how to split lunch, how to account for someone’s discount, or how much they
+          still owe a friend after a trip.
+        </p>
+        <p>So I made a companion guide.</p>
+        <p>
+          <cite>A fair share.</cite> follows a recurring cast of fictionalized colleagues through
+          familiar situations: a new teammate’s first lunch, a send-off dinner, a reunion, and a
+          trip abroad.
+        </p>
+        <p>
+          Each chapter starts with a situation and works through it using actual Taya screens,
+          illustrated receipts, and settlement diagrams.
+        </p>
+        <p>
+          It’s the editorial counterpart to the application. Where Taya does the calculations,
+          <cite>A fair share.</cite> explains the decisions that go into them.
+        </p>
+      </div>
+
+      <figure class="ty__guide-home">
+        <Image
+          src={guideHome}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 62rem) 92vw, 58rem"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          alt="The home page of the Taya guide, titled A fair share. It opens with the line From splitting a simple lunch to settling a whole trip, a Start here link to the chapter Your first split, and a list of chapters organized by what you are trying to do."
+        />
+        <figcaption>The guide’s home page, with chapters organized by what you’re trying to do.</figcaption>
+      </figure>
+
+      <div class="ty__guide-pair">
+        <figure class="ty__guide-receipt">
+          <Image
+            src={guideReceipt}
+            widths={[320, 480, 704]}
+            sizes="(max-width: 40rem) 80vw, 17rem"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            alt="An illustrated receipt from the guide: a grill restaurant dinner for six totaling ₱3,650.00, with each dish marked by who shared it."
+          />
+          <figcaption>An illustrated receipt, with each dish marked by who shared it.</figcaption>
+        </figure>
+        <figure class="ty__guide-flow">
+          <Image
+            src={guideFlow}
+            widths={[480, 800, 1216]}
+            sizes="(max-width: 40rem) 92vw, 34rem"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            alt="A settlement diagram from the guide: Ranzel, Camella, Sawyer and Adrian send money to Melissa and Anna, in five payments that settle three bills."
+          />
+          <figcaption>A settlement diagram, showing who sends money to whom after a reunion dinner.</figcaption>
+        </figure>
+        <p class="ty__guide-link">
+          <a href={GUIDE} target="_blank" rel="noopener">Read <cite>A fair share.</cite> <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="ty__section">
+      <h2>Would this work for anyone else?</h2>
+      <p>
+        Taya wasn’t conceived as an alternative to an existing bill-splitting app. I’d heard of a
+        few, but I’d never actually used one.
+      </p>
+      <p>
+        It began as an attempt to turn my own spreadsheet into something more approachable for
+        myself and the people I regularly shared expenses with.
+      </p>
+      <p>Eventually, I wondered whether other people might find it useful, too.</p>
+      <p>
+        Would it accommodate the way they shared expenses? Were there situations I hadn’t
+        considered? Or was I solving a problem peculiar to my own circle of friends?
+      </p>
+      <p>Making Taya publicly available seemed like a good way to find out.</p>
+      <p class="ty__closing">So here it is.</p>
+      <p class="ty__actions">
+        <a class="ty__btn ty__btn--primary" href={APP} target="_blank" rel="noopener">Open Taya <span aria-hidden="true">↗</span></a>
+        <a class="ty__btn" href={GUIDE} target="_blank" rel="noopener">Read the guide <span aria-hidden="true">↗</span></a>
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .ty {
+    max-width: 62rem;
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+  .ty__back {
+    font-size: var(--step--1);
+    margin: 0 0 var(--space-md);
+  }
+  .ty__head {
+    max-width: 44rem;
+    border-bottom: var(--heavy-rule);
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+  .ty__head h1 {
+    font-size: var(--step-3);
+    letter-spacing: 0.01em;
+    margin-top: var(--space-xs);
+  }
+  .ty__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    margin: var(--space-xs) 0 0;
+  }
+  .ty__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: var(--space-sm) 0 0;
+  }
+  .ty__meta {
+    margin: var(--space-sm) 0 0;
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+  .ty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0 0;
+  }
+  .ty__btn {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    border: var(--heavy-rule);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .ty__btn--primary {
+    background: var(--yellow);
+    color: #172126;
+  }
+  .ty__btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Hero: three genuine screens on a quiet panel. Desktop pairs the tall
+     items screen with the two shorter ones stacked beside it. */
+  .ty__hero {
+    margin: 0 0 var(--space-lg);
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--paper-raised);
+  }
+  .ty__screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+  .ty__screen--tall {
+    grid-row: 1 / span 2;
+  }
+  /* Release screenshots are cropped tight to the app's content, so each sits
+     on Taya's own page colour with a little air around it. */
+  .ty {
+    --ty-app: #f9f4ea;
+  }
+  .ty__frame {
+    overflow: hidden;
+    padding: clamp(0.6rem, 4%, 1.1rem);
+    background: var(--ty-app);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .ty__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The settlement capture carries one of the guide's callout markers at its
+     right edge; trim it off in presentation (the asset itself is unchanged). */
+  .ty__frame--trim :global(img) {
+    clip-path: inset(0 3.1% 0 0);
+  }
+  .ty__screen-label,
+  .ty__hero figcaption,
+  .ty__section figcaption,
+  .ty__guide figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+  .ty__hero figcaption {
+    max-width: 52rem;
+    margin: var(--space-sm) auto 0;
+  }
+
+  .ty__section {
+    margin-block: var(--space-lg);
+  }
+  .ty__section h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-xs);
+  }
+  .ty__section > p,
+  .ty__list {
+    max-width: 42rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .ty__section > p {
+    margin: 0 0 var(--space-sm);
+  }
+  .ty__list {
+    margin: 0 0 var(--space-md);
+    padding-left: 1.25rem;
+  }
+  .ty__list li {
+    margin-bottom: 0.3rem;
+  }
+  .ty__closing {
+    color: var(--ink) !important;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+
+  /* Illustrative spreadsheet */
+  .ty__sheet-fig {
+    margin: var(--space-md) 0 0;
+  }
+  .ty__sheet-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .ty__sheet {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .ty__sheet th,
+  .ty__sheet td {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--rule);
+    text-align: left;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .ty__sheet .num {
+    text-align: right;
+  }
+  .ty__sheet thead th {
+    font-weight: 700;
+  }
+  .ty__sheet-letters td,
+  .ty__sheet-num,
+  .ty__sheet-corner {
+    background: var(--paper-raised);
+    color: var(--ink-faint);
+    text-align: center !important;
+    font-size: 0.7rem;
+  }
+  .ty__sheet-num {
+    width: 2rem;
+  }
+  .ty__sheet tr.is-sum th,
+  .ty__sheet tr.is-sum td:not(.ty__sheet-num) {
+    font-weight: 700;
+  }
+  .ty__sheet tr.is-adjust th,
+  .ty__sheet tr.is-adjust td:not(.ty__sheet-num) {
+    color: var(--ink-soft);
+  }
+  .ty__sheet tr.is-result th,
+  .ty__sheet tr.is-result td:not(.ty__sheet-num) {
+    background: color-mix(in srgb, var(--yellow) 35%, transparent);
+    font-weight: 700;
+  }
+
+  /* The four records */
+  .ty__records {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    max-width: 52rem;
+    margin: var(--space-md) 0;
+    padding: 0;
+    border-top: var(--heavy-rule);
+  }
+  .ty__records li {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ty__records li + li {
+    padding-left: var(--space-sm);
+    border-left: 1px solid var(--rule);
+  }
+  .ty__records-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ink-faint);
+  }
+  .ty__records-label {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .ty__records-text {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+
+  /* Product gallery */
+  .ty__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    align-items: start;
+    max-width: 46rem;
+    margin: var(--space-md) 0 var(--space-md);
+  }
+  .ty__gallery-col {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+  }
+  .ty__gallery figure {
+    margin: 0;
+  }
+
+  /* Companion guide: its own band, echoing the guide's cream page, large
+     serif title and yellow rule, while staying within the portfolio. */
+  .ty__guide {
+    margin-block: var(--space-xl);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--paper-raised);
+    border-top: 4px solid var(--yellow);
+  }
+  .ty__guide-kicker {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .ty__guide-head h2 {
+    margin: var(--space-xs) 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .ty__guide-dek {
+    margin: var(--space-sm) 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+  }
+  .ty__guide-body {
+    max-width: 42rem;
+    margin-top: var(--space-md);
+    padding-left: var(--space-sm);
+    border-left: 3px solid var(--yellow);
+  }
+  .ty__guide-body p {
+    margin: 0 0 var(--space-sm);
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .ty__guide cite {
+    font-style: italic;
+  }
+  .ty__guide figure {
+    margin: 0;
+  }
+  .ty__guide :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .ty__guide-home {
+    margin-top: var(--space-lg) !important;
+  }
+  .ty__guide-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    grid-template-areas: 'receipt flow' 'receipt link';
+    grid-template-rows: auto 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+    margin-top: var(--space-md);
+  }
+  .ty__guide-receipt {
+    grid-area: receipt;
+  }
+  .ty__guide-flow {
+    grid-area: flow;
+  }
+  .ty__guide-pair .ty__guide-link {
+    grid-area: link;
+  }
+  .ty__guide-link {
+    margin: var(--space-md) 0 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+
+  @media (max-width: 40rem) {
+    /* Hero screens become a sideways strip so each stays legible. */
+    .ty__screens {
+      display: flex;
+      gap: 0.85rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.5rem;
+    }
+    .ty__screen {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+    .ty__records {
+      grid-template-columns: 1fr;
+    }
+    .ty__records li + li {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .ty__gallery,
+    .ty__guide-pair {
+      grid-template-columns: 1fr;
+    }
+    .ty__guide-pair {
+      grid-template-areas: 'receipt' 'flow' 'link';
+      grid-template-rows: auto;
+    }
+    .ty__guide-receipt {
+      max-width: 20rem;
+    }
+  }
+</style>
