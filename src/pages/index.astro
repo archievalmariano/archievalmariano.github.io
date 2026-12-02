@@ -172,11 +172,13 @@ const copy = {
   },
   away: {
     heading: 'Away from the dashboards',
-    subheading: 'The bored storyteller pretending to be a photographer and a good writer.',
+    subheading: 'The bored storyteller. An acquired taste, apparently.',
     body: [
-      'That is how I describe myself on Instagram, where I put photographs and the occasional poem or piece of prose. It captures my discomfort with calling myself a photographer, or even a good writer, despite spending years taking photographs and writing.',
-      'I’ve been told I’m an amazing conversationalist. I choose to interpret that as being an acquired taste.',
+      'Away from work, I take photographs, write occasionally, and pursue distractions with a questionable degree of commitment.',
+      'I’ve been told I’m an amazing conversationalist. I take that to mean I’m delightful in varying doses. Individual tolerance may vary. My Instagram bio reflects this feedback.',
     ],
+    // The phrase in body that links to the Instagram profile.
+    instagram: { text: 'Instagram bio', href: 'https://www.instagram.com/theboredstoryteller/' },
   },
   work: {
     heading: 'Work',
@@ -334,7 +336,14 @@ const photoVars = `--inv-stack:${invStack};--solve:${1 / (invTall + invStack)}`;
       <div class="qs-away__copy">
         <h2 id="qs-away-title">{copy.away.heading}</h2>
         <p class="qs-away__lead">{copy.away.subheading}</p>
-        {copy.away.body.map((p) => <p>{p}</p>)}
+        {copy.away.body.map((p) => {
+          const [before, after] = p.split(copy.away.instagram.text);
+          return after === undefined ? (
+            <p>{p}</p>
+          ) : (
+            <p>{before}<a href={copy.away.instagram.href}>{copy.away.instagram.text}</a>{after}</p>
+          );
+        })}
         <p class="qs-go"><a href="/about/">More about me <span aria-hidden="true">→</span></a></p>
       </div>
 

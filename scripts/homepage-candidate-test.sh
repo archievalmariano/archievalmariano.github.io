@@ -97,14 +97,24 @@ for line in \
   "Independent applications, utilities, and experiments." \
   "Notes on objects I’ve lived with as they turn from purchases into artifacts (and sometimes back)." \
   "Thoughts that have managed to escape from my numerous draft folders." \
-  "The bored storyteller pretending to be a photographer and a good writer." \
-  "I’ve been told I’m an amazing conversationalist. I choose to interpret that as being an acquired taste." \
+  "The bored storyteller. An acquired taste, apparently." \
+  "Away from work, I take photographs, write occasionally, and pursue distractions with a questionable degree of commitment." \
+  "I’ve been told I’m an amazing conversationalist. I take that to mean I’m delightful in varying doses. Individual tolerance may vary. My <a href=\"https://www.instagram.com/theboredstoryteller/\"" \
+  ">Instagram bio</a> reflects this feedback." \
   "The heart of it has always been writing." \
   "Of course, the result still has to survive contact with actual work. It has to make sense to the people using it, respect the limits they work within, and remain useful long after the presentation ends." \
   "These are not launched products or claims of measured outcomes."; do
   assert_grep "$H" "$line"
 done
 assert_nogrep "$H" "Across strategy, content, analytics"   # superseded hero paragraph
+assert_nogrep "$H" "pretending to be a photographer"       # superseded Away subheading
+# Instagram links: exact destination, same tab, one on Home and one on About.
+assert_count  "$H" 'href="https://www.instagram.com/theboredstoryteller/"' 1
+assert_nogrep "$H" 'href="https://www.instagram.com/theboredstoryteller/" target='
+assert_grep   dist/about/index.html 'The moniker stuck, so I <a href="https://www.instagram.com/theboredstoryteller/"'
+assert_grep   dist/about/index.html '>continued using it</a>.</p>'
+assert_count  dist/about/index.html 'href="https://www.instagram.com/theboredstoryteller/"' 1
+assert_nogrep dist/about/index.html 'href="https://www.instagram.com/theboredstoryteller/" target='
 
 # Projects: DOGEAR comes first and both entries use the same feature class.
 for p in goto tools; do assert_nogrep "$H" "href=\"/desk/$p/\""; done
