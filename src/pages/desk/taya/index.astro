@@ -19,6 +19,18 @@ import guideFlow from '../../../assets/taya/guide/guide-flow-several.jpg';
 
 import ogImage from '../../../assets/taya/taya-og.jpg';
 
+// Promotional film v2.3: two independently composed editions. The videos are
+// served as-is from public/; the posters are optimized at build time.
+import { getImage } from 'astro:assets';
+import posterLandscapeSrc from '../../../assets/taya/film/film-poster-landscape.png';
+import posterPortraitSrc from '../../../assets/taya/film/film-cover-portrait.png';
+const filmPosterLandscape = await getImage({ src: posterLandscapeSrc, format: 'webp', quality: 90 });
+const filmPosterPortrait = await getImage({ src: posterPortraitSrc, format: 'webp', quality: 90 });
+const FILM = {
+  landscape: { webm: '/media/taya/taya-film-landscape.webm', mp4: '/media/taya/taya-film-landscape.mp4' },
+  portrait: { webm: '/media/taya/taya-film-portrait.webm', mp4: '/media/taya/taya-film-portrait.mp4' },
+};
+
 const APP = 'https://taya.archievalmariano.com/';
 const GUIDE = 'https://guide.taya.archievalmariano.com/';
 
@@ -193,6 +205,52 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
         <figcaption>
           An illustrative reconstruction of the kind of spreadsheet Taya grew out of. The names and
           figures are synthetic, and this is not the original workbook.
+        </figcaption>
+      </figure>
+
+      <figure class="ty__film">
+        <div
+          class="ty__film-frame"
+          data-film
+          data-landscape-poster={filmPosterLandscape.src}
+          data-portrait-poster={filmPosterPortrait.src}
+        >
+          <video
+            controls
+            playsinline
+            preload="none"
+            hidden
+            aria-label="Taya demonstration film, silent"
+            aria-describedby="ty-film-desc"
+          ></video>
+          <noscript>
+            <video
+              controls
+              playsinline
+              preload="none"
+              width="1920"
+              height="1080"
+              poster={filmPosterLandscape.src}
+              aria-label="Taya demonstration film, silent"
+              aria-describedby="ty-film-desc"
+            >
+              <source src={FILM.landscape.webm} type="video/webm" />
+              <source src={FILM.landscape.mp4} type="video/mp4" />
+              <p>This video can’t be played here. <a href={FILM.landscape.mp4}>Download the MP4</a>.</p>
+            </video>
+          </noscript>
+        </div>
+        <p id="ty-film-desc" class="visually-hidden">
+          A silent product demonstration of under a minute. A ten-person lunch with a 40% discount
+          starts as a spreadsheet. In Taya, the lunch is entered with the amount paid and who paid
+          it, each dish is assigned to the people who shared it, VAT is removed, and the total is
+          checked against the receipt. A milk tea order and four rides, each paid by someone
+          different, are added. Taya settles everything in nine payments, with ₱1,916.01 changing
+          hands.
+        </p>
+        <figcaption>
+          A demonstration based on an actual lunch outing. Identifying details and payment
+          arrangements have been fictionalized.
         </figcaption>
       </figure>
     </section>
@@ -452,6 +510,48 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
     observer.observe(el);
     el.addEventListener('blur', () => sync(el));
   });
+
+  // Promotional film: the edition (landscape or portrait) follows the layout
+  // width, using the page's 40rem breakpoint. Each choice builds a fresh
+  // <video> with preload="none" and never calls load(), which in Chrome would
+  // start buffering; so only the chosen poster loads before the visitor
+  // presses play. Once playback has started, the edition is kept.
+  const frame = document.querySelector<HTMLElement>('[data-film]');
+  const template = frame?.querySelector<HTMLVideoElement>(':scope > video');
+  if (frame && template) {
+    const narrow = window.matchMedia('(max-width: 40rem)');
+    const editions = {
+      landscape: { w: 1920, h: 1080, base: '/media/taya/taya-film-landscape' },
+      portrait: { w: 1080, h: 1920, base: '/media/taya/taya-film-portrait' },
+    } as const;
+    let current = template;
+    let started = false;
+    const choose = () => {
+      if (started) return;
+      const name = narrow.matches ? 'portrait' : 'landscape';
+      if (frame.dataset.edition === name) return;
+      const e = editions[name];
+      const video = template.cloneNode(false) as HTMLVideoElement;
+      video.hidden = false;
+      video.width = e.w;
+      video.height = e.h;
+      video.poster = (name === 'portrait' ? frame.dataset.portraitPoster : frame.dataset.landscapePoster) ?? '';
+      const webm = Object.assign(document.createElement('source'), { src: `${e.base}.webm`, type: 'video/webm' });
+      const mp4 = Object.assign(document.createElement('source'), { src: `${e.base}.mp4`, type: 'video/mp4' });
+      const fallback = document.createElement('p');
+      fallback.append('This video can’t be played here. ');
+      fallback.append(Object.assign(document.createElement('a'), { href: `${e.base}.mp4`, textContent: 'Download the MP4' }), '.');
+      video.append(webm, mp4, fallback);
+      video.addEventListener('play', () => (started = true), { once: true });
+      const hadFocus = document.activeElement === current;
+      current.replaceWith(video);
+      current = video;
+      frame.dataset.edition = name;
+      if (hadFocus) video.focus();
+    };
+    choose();
+    narrow.addEventListener('change', choose);
+  }
 </script>
 
 <style>
@@ -663,6 +763,42 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
   .ty__sheet tr.is-result td:not(.ty__sheet-num) {
     background: color-mix(in srgb, var(--yellow) 35%, transparent);
     font-weight: 700;
+  }
+
+  /* Promotional film. The frame reserves the edition's exact aspect ratio
+     before the poster arrives, so nothing shifts. */
+  .ty__film {
+    margin: var(--space-md) 0 0;
+  }
+  .ty__film-frame {
+    aspect-ratio: 16 / 9;
+    background: var(--ty-app);
+    border: 1px solid var(--rule);
+  }
+  .ty__film-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .ty__film-frame video[hidden] {
+    display: none;
+  }
+  .ty__film-frame[data-edition='portrait'] {
+    aspect-ratio: 9 / 16;
+    max-width: min(360px, 100%);
+    margin-inline: auto;
+  }
+  .ty__film-frame[data-edition='landscape'] {
+    aspect-ratio: 16 / 9;
+    max-width: none;
+  }
+  @media (max-width: 40rem) and (scripting: enabled) {
+    .ty__film-frame:not([data-edition]) {
+      aspect-ratio: 9 / 16;
+      max-width: min(360px, 100%);
+      margin-inline: auto;
+    }
   }
 
   /* The four records */
