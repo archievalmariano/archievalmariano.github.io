@@ -240,6 +240,9 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
             </video>
           </noscript>
         </div>
+        <p class="ty__film-fallback" data-film-fallback aria-live="polite" hidden>
+          This film can’t be played here. <a href={FILM.landscape.mp4}>Download the MP4</a>.
+        </p>
         <p id="ty-film-desc" class="visually-hidden">
           A silent product demonstration of under a minute. A ten-person lunch with a 40% discount
           starts as a spreadsheet. In Taya, the lunch is entered with the amount paid and who paid
@@ -524,9 +527,14 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
       landscape: { w: 1920, h: 1080, base: '/media/taya/taya-film-landscape' },
       portrait: { w: 1080, h: 1920, base: '/media/taya/taya-film-portrait' },
     } as const;
+    const fallbackNote = frame.parentElement?.querySelector<HTMLElement>('[data-film-fallback]');
+    const fallbackLink = fallbackNote?.querySelector('a');
     let current = template;
     let started = false;
     const choose = () => {
+      // A player whose playback has begun or is starting (paused already
+      // false, play event still queued) is never replaced.
+      if (!current.paused) started = true;
       if (started) return;
       const name = narrow.matches ? 'portrait' : 'landscape';
       if (frame.dataset.edition === name) return;
@@ -542,7 +550,20 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
       fallback.append('This video can’t be played here. ');
       fallback.append(Object.assign(document.createElement('a'), { href: `${e.base}.mp4`, textContent: 'Download the MP4' }), '.');
       video.append(webm, mp4, fallback);
-      video.addEventListener('play', () => (started = true), { once: true });
+      // Only the attached player may lock the edition; events from a
+      // superseded player are ignored.
+      video.addEventListener('play', () => {
+        if (video === current) started = true;
+      });
+      // The last source erroring means every source failed. Chromium does not
+      // expose the link nested in <video>, so reveal an independent one.
+      mp4.addEventListener('error', () => {
+        if (video === current && fallbackNote) fallbackNote.hidden = false;
+      });
+      if (fallbackNote && fallbackLink) {
+        fallbackNote.hidden = true;
+        fallbackLink.href = `${e.base}.mp4`;
+      }
       const hadFocus = document.activeElement === current;
       current.replaceWith(video);
       current = video;
@@ -783,6 +804,12 @@ const shotSizes = '(max-width: 40rem) 80vw, 24rem';
   }
   .ty__film-frame video[hidden] {
     display: none;
+  }
+  .ty__film-fallback {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-faint);
   }
   .ty__film-frame[data-edition='portrait'] {
     aspect-ratio: 9 / 16;
