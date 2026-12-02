@@ -116,19 +116,49 @@ assert_grep   dist/about/index.html '>continued using it</a>.</p>'
 assert_count  dist/about/index.html 'href="https://www.instagram.com/theboredstoryteller/"' 1
 assert_nogrep dist/about/index.html 'href="https://www.instagram.com/theboredstoryteller/" target='
 
-# Projects: DOGEAR comes first and both entries use the same feature class.
+# Projects: the pinned project leads, then DOGEAR, as matching feature cards.
+# Slot 1 follows configuration in src/content/projects (the one `featured`
+# project, else the lowest `order`, among non-draft projects with `homepage`
+# and a `heroImage`); slot 2 is DOGEAR by editorial rule. The configuration
+# itself must be unambiguous: at most one pin, and the pin must be eligible.
+# Each card must link only to its own project, show that project's own
+# heroImage, and carry the same feature hierarchy (figure, one h4 = its name).
 for p in goto tools; do assert_nogrep "$H" "href=\"/desk/$p/\""; done
 if node -e '
-  const html = require("fs").readFileSync(process.argv[1], "utf8");
-  const projects = html.match(/<section[^>]+aria-label="Projects"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-  const features = [...projects.matchAll(/<article class="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)];
-  process.exit(features.length === 2 &&
-    features[0][1] === "qs-feature" &&
-    features[0][2].includes(`href="/desk/dogear/"`) &&
-    features[1][1] === features[0][1] &&
-    features[1][2].includes(`href="/desk/on-point/"`) &&
-    features[1][2].includes("onpoint-06-countdown") ? 0 : 1);
-' "$H"; then ok "Projects shows DOGEAR then ON POINT with matching feature markup"; else bad "Projects feature order, image, or hierarchy incorrect"; fi
+  const fs = require("fs"), path = require("path");
+  const [H, DIR] = process.argv.slice(1);
+  const fail = (m) => { console.error("        projects: " + m); process.exit(1); };
+  const all = fs.readdirSync(DIR).filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")))
+    .filter((p) => !p.draft);
+  const eligible = (p) => p.homepage !== false && Boolean(p.heroImage);
+  const pins = all.filter((p) => p.featured);
+  if (pins.length > 1) fail("more than one project is pinned: " + pins.map((p) => p.slug).join(", "));
+  if (pins.length && !eligible(pins[0])) fail(`pinned project ${pins[0].slug} is not homepage-eligible`);
+  const lead = pins[0] ?? all.filter(eligible).sort((a, b) => a.order - b.order)[0];
+  const dogear = all.find((p) => p.slug === "dogear");
+  const expected = [lead, ...(dogear && eligible(dogear) && dogear !== lead ? [dogear] : [])];
+
+  const html = fs.readFileSync(H, "utf8");
+  const row = html.match(/<section class="([^"]*)"[^>]*aria-label="Projects"[^>]*>([\s\S]*?)<\/section>/);
+  if (!row) fail("Projects row missing");
+  if (!row[1].split(/\s+/).includes("qs-row--featured")) fail(`Projects row class "${row[1]}" lacks qs-row--featured`);
+  const cards = [...row[2].matchAll(/<article class="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)];
+  if (cards.length !== expected.length)
+    fail(`${cards.length} cards, expected ${expected.length} (${expected.map((p) => p.slug).join(", ")})`);
+  cards.forEach(([, cls, body], i) => {
+    const p = expected[i], n = `card ${i + 1} (expected ${p.slug})`;
+    if (cls !== "qs-feature") fail(`${n} class "${cls}", expected exactly "qs-feature"`);
+    const hrefs = [...body.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    if (!hrefs.length || hrefs.some((h) => h !== `/desk/${p.slug}/`)) fail(`${n} links to ${hrefs.join(", ") || "nothing"}`);
+    if (!/<figure class="qs-feature__figure/.test(body)) fail(`${n} has no feature figure`);
+    const src = body.match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
+    const base = path.basename(p.heroImage).replace(/\.[^.]+$/, "");
+    if (!src || !src.startsWith(`/_astro/${base}.`)) fail(`${n} image ${src ?? "missing"}, expected ${base}`);
+    const h4 = [...body.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((m) => m[1].trim());
+    if (h4.length !== 1 || h4[0] !== p.name) fail(`${n} headings ${JSON.stringify(h4)}, expected ["${p.name}"]`);
+  });
+' "$H" src/content/projects; then ok "Projects shows the pinned project then DOGEAR, each with its own image and matching feature markup"; else bad "Projects feature order, image, or hierarchy incorrect"; fi
 
 # Work: two case studies, link after them; prototypes in Work, same tab.
 assert_grep   "$H" 'href="/work/digital-intelligence-dashboard/"'
