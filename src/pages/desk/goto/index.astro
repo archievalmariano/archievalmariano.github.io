@@ -102,9 +102,13 @@ const edition = [
       <p>
         Project GOTO runs on two devices, each with its own installer. Choose your
         hardware below. After installing, GOTO lives in the <strong>Apps</strong>
-        menu on the CrossPoint home screen, and later releases install over Wi-Fi
-        from Settings → System → Check for updates. The latest release, v1.5.0, is for
-        the X4 Pro; the X4 stays on v1.4.0.
+        menu on the CrossPoint home screen. The latest release, v1.7.0, is for the X4
+        Pro; the X4 stays on v1.4.0.
+      </p>
+      <p class="goto__install-more">
+        <strong>Already on v1.5.0 or v1.6.0?</strong> Install v1.7.0 over USB. The Wi-Fi
+        update from those versions currently stops with “Update failed”. See
+        <a href="/desk/goto/install/x4-pro/#updating">Updating</a> in the X4 Pro guide.
       </p>
 
       <div class="goto__devices">
@@ -134,28 +138,33 @@ const edition = [
         <article class="goto__device">
           <h3 class="goto__device-name">XTEINK X4 Pro <span class="goto__device-method">· USB flashing</span></h3>
           <dl class="goto__meta">
-            <div><dt>Release</dt><dd>v1.5.0 · CrossPoint 2.0.0 + Apps 1.5.0</dd></div>
-            <div><dt>On-device identity</dt><dd>2.0.0-A1.5.0-G</dd></div>
+            <div><dt>Release</dt><dd>v1.7.0 · CrossPoint 2.1.0 + Apps 1.7.0</dd></div>
+            <div><dt>On-device identity</dt><dd>2.1.0-A1.7.0-G</dd></div>
           </dl>
           <p class="goto__actions">
             <a
               class="goto__download"
-              href="https://github.com/archievalmariano/crosspoint-reader/releases/download/v1.5.0/firmware-x4pro-g.factory.bin"
+              href="https://github.com/archievalmariano/crosspoint-reader/releases/download/v1.7.0/firmware-x4pro-g.factory.bin"
             >Download for XTEINK X4 Pro</a>
           </p>
           <p class="goto__links">
             <a href="/desk/goto/install/x4-pro/">Installation guide</a> · USB (esptool)
             <span aria-hidden="true">·</span>
-            <a href="https://github.com/archievalmariano/crosspoint-reader/releases/tag/v1.5.0" target="_blank" rel="noopener">Release notes</a>
+            <a href="https://github.com/archievalmariano/crosspoint-reader/releases/tag/v1.7.0" target="_blank" rel="noopener">Release notes</a>
           </p>
           <p class="goto__sha">
             <span class="goto__sha-label">SHA-256</span>
-            <code>68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d</code>
+            <code>6e35d84362e9e98d21499b2e43e2acbff4d79ace808ab3a6a1673f3dec664349</code>
           </p>
           <p class="goto__install-more">
             Also want <a href="/desk/on-point/" style="--accent: var(--accent-ink); --rule: currentColor">ON POINT</a>, a P2P bus departure board? The X4 Pro has a combined
             GOTO + ON POINT package, <code>firmware-x4pro-gp.factory.bin</code>, in the
             same release.
+          </p>
+          <p class="goto__limitation">
+            Both files passed automated checks only. The package tested on an X4 Pro
+            before release was GOTO + ON POINT + <a href="/desk/dogear/#download">DOGEAR</a>,
+            with a brief check of DOGEAR itself.
           </p>
         </article>
       </div>

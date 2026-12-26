@@ -61,9 +61,9 @@ const packages = [
     device: 'XTEINK X4 Pro',
     method: 'USB flashing',
     file: 'firmware-x4pro-gd.factory.bin',
-    version: 'v1.5.0',
-    identity: '2.0.0-A1.5.0-GD',
-    sha256: 'ae68381551e31901d467fbe585ff797698c1ba3911c573c35a9cc0c406dcddac',
+    version: 'v1.7.0',
+    identity: '2.1.0-A1.7.0-GD',
+    sha256: '015dc1b8076917753ce438a388fa9c32eda8d97bde7f3f9ffcc0981f98064c6b',
     guide: { href: '/desk/goto/install/x4-pro/', label: 'Installation guide', via: 'USB (esptool)' },
   },
   {
@@ -71,9 +71,9 @@ const packages = [
     device: 'XTEINK X4 Pro',
     method: 'USB flashing',
     file: 'firmware-x4pro-pd.factory.bin',
-    version: 'v1.5.0',
-    identity: '2.0.0-A1.5.0-PD',
-    sha256: 'b0768b1116fa1123f4097d025f530bc710651184a4adea84544aa6a92a8bbca6',
+    version: 'v1.7.0',
+    identity: '2.1.0-A1.7.0-PD',
+    sha256: 'db07ddb33993bdd8e3fba31a10d886751d3c49c935efff2e43defcd7111e506a',
     guide: { href: '/desk/goto/install/x4-pro/', label: 'Installation guide', via: 'USB (esptool)' },
   },
   {
@@ -81,9 +81,9 @@ const packages = [
     device: 'XTEINK X4 Pro',
     method: 'USB flashing',
     file: 'firmware-x4pro-gpd.factory.bin',
-    version: 'v1.5.0',
-    identity: '2.0.0-A1.5.0-GPD',
-    sha256: 'b5d9ce1cb641ff59d16e45a1e6a8009b591b90ec77cf1fe4a1ea3c02627ad10d',
+    version: 'v1.7.0',
+    identity: '2.1.0-A1.7.0-GPD',
+    sha256: 'a7d54bc7a1fb49b895fb0d2b991c5934dd3522f72b87d20340fa3133435a4fd7',
     guide: { href: '/desk/goto/install/x4-pro/', label: 'Installation guide', via: 'USB (esptool)' },
   },
 ];
@@ -203,11 +203,19 @@ const x4ProPackages = packages.filter((pkg) => pkg.device === 'XTEINK X4 Pro');
         DOGEAR comes in the packages that name it, together with
         <a href="/desk/goto/">GOTO</a>, <a href="/desk/on-point/">ON POINT</a> or both.
         On the X4 that is GOTO + DOGEAR, installed from a microSD card on v1.4.0; on the
-        X4 Pro, choose any of the three, installed over USB on v1.5.0. After installing, DOGEAR lives in
-        the <strong>Apps</strong> menu on the CrossPoint home screen, and later releases
-        install over Wi-Fi from Settings → System → Check for updates, keeping the
-        package you chose. If you already run GOTO or ON POINT, install a DOGEAR package
-        once by hand to add it.
+        X4 Pro, choose any of the three, installed over USB on v1.7.0. After installing, DOGEAR lives in
+        the <strong>Apps</strong> menu on the CrossPoint home screen. If you already run
+        GOTO or ON POINT, install a DOGEAR package once by hand to add it.
+      </p>
+      <p class="dg__install-more">
+        <strong>Already on v1.5.0 or v1.6.0?</strong> Install v1.7.0 over USB. The Wi-Fi
+        update from those versions currently stops with “Update failed”. See
+        <a href="/desk/goto/install/x4-pro/#updating">Updating</a> in the X4 Pro guide.
+      </p>
+      <p class="dg__limitation">
+        Of the v1.7.0 packages, GOTO + ON POINT + DOGEAR was tested on an X4 Pro before
+        release, with a brief check of DOGEAR itself. The other two passed automated
+        checks only.
       </p>
 
       <div class="dg__devices">
@@ -218,7 +226,7 @@ const x4ProPackages = packages.filter((pkg) => pkg.device === 'XTEINK X4 Pro');
                 {pkg.name} <span class="dg__device-method">· {pkg.device} · {pkg.method}</span>
               </h3>
               <dl class="dg__meta">
-                <div><dt>Release</dt><dd>{pkg.version} · CrossPoint 2.0.0 + Apps {pkg.version.slice(1)}</dd></div>
+                <div><dt>Release</dt><dd>{pkg.version} · CrossPoint {pkg.identity.split('-')[0]} + Apps {pkg.version.slice(1)}</dd></div>
                 <div><dt>On-device identity</dt><dd>{pkg.identity}</dd></div>
               </dl>
               <p class="dg__actions">

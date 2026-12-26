@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 
-const releaseUrl = 'https://github.com/archievalmariano/crosspoint-reader/releases/tag/v1.5.0';
-const sourceUrl = 'https://github.com/archievalmariano/crosspoint-reader/tree/v1.5.0';
+const releaseUrl = 'https://github.com/archievalmariano/crosspoint-reader/releases/tag/v1.7.0';
+const sourceUrl = 'https://github.com/archievalmariano/crosspoint-reader/tree/v1.7.0';
 const fileName = 'firmware-x4pro-g.factory.bin';
-const downloadUrl = `https://github.com/archievalmariano/crosspoint-reader/releases/download/v1.5.0/${fileName}`;
-const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d';
+const downloadUrl = `https://github.com/archievalmariano/crosspoint-reader/releases/download/v1.7.0/${fileName}`;
+const sha256 = '6e35d84362e9e98d21499b2e43e2acbff4d79ace808ab3a6a1673f3dec664349';
 ---
 
 <BaseLayout
   title="Install Project GOTO on the XTEINK X4 Pro — Archieval Mariano"
-  description="A guide to installing Project GOTO (release v1.5.0) on the XTEINK X4 Pro over USB using esptool."
+  description="A guide to installing Project GOTO (release v1.7.0) on the XTEINK X4 Pro over USB using esptool."
 >
   <section class="wrap install">
     <p class="install__back"><a href="/desk/goto/">&larr; Project GOTO</a></p>
@@ -21,10 +21,10 @@ const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d
     </header>
 
     <p class="install__lede">
-      The current release is v1.5.0 (CrossPoint 2.0.0 + Apps 1.5.0). The X4 Pro
+      The current release is v1.7.0 (CrossPoint 2.1.0 + Apps 1.7.0). The X4 Pro
       installs over <strong>USB</strong> (direct flashing with <code>esptool</code>),
-      not the microSD updater the original X4 uses. After that first install, later
-      releases arrive over Wi-Fi.
+      not the microSD updater the original X4 uses. If yours runs v1.5.0 or
+      v1.6.0, <a href="#updating">update over USB</a> too.
     </p>
     <p class="install__note">
       Have the original XTEINK X4 instead? Use the
@@ -36,7 +36,7 @@ const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d
       <div><dt>Firmware</dt><dd><code>{fileName}</code> (factory image)</dd></div>
       <div><dt>Flash at</dt><dd><code>0x0</code></dd></div>
       <div><dt>SHA-256</dt><dd><code class="install__sha">{sha256}</code></dd></div>
-      <div><dt>On-device identity</dt><dd><code>2.0.0-A1.5.0-G</code></dd></div>
+      <div><dt>On-device identity</dt><dd><code>2.1.0-A1.7.0-G</code></dd></div>
     </dl>
 
     <p class="install__actions">
@@ -122,7 +122,7 @@ const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d
       <p>
         The X4 Pro restarts into CrossPoint. Open <strong>Apps</strong> on the home
         screen, then <strong>GOTO</strong> (it reads TOGO in the evening). In Settings,
-        the version reads <code>2.0.0-A1.5.0-G</code>, or <code>2.0.0-A1.5.0-GP</code>
+        the version reads <code>2.1.0-A1.7.0-G</code>, or <code>2.1.0-A1.7.0-GP</code>
         with ON POINT.
       </p>
       <p>
@@ -133,21 +133,28 @@ const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d
       <p class="install__subhead">Controls on the X4 Pro</p>
       <ul class="install__list">
         <li><strong>Left key</strong> → previous story · <strong>Right key</strong> → next story (wraps around)</li>
-        <li><strong>Swipe left</strong> → next story · <strong>swipe right</strong> → previous story. This follows Settings → Controls → Touch Reader Controls, the same setting as books: Tap uses the screen’s sides instead, and Off turns touch page turns off.</li>
+        <li><strong>Swipe left</strong> → next story · <strong>swipe right</strong> → previous story. This follows the same settings as books, in Settings → Controls → Taps and gestures: <strong>Touch controls while reading</strong> turns it on or off, and <strong>Next Page</strong> and <strong>Previous Page</strong> choose swipes, taps or both.</li>
         <li>Tap the on-screen <strong>FULL STORY</strong> bar → show the article QR; tap the screen to go back</li>
         <li><strong>Back</strong> → return to Apps · <strong>Home</strong> → the CrossPoint home screen</li>
       </ul>
     </section>
 
     <hr class="rule" />
-    <section class="install__section">
+    <section class="install__section" id="updating">
       <h2>Updating</h2>
       <p>
-        Later releases install over Wi-Fi: connect to Wi-Fi, then open Settings &rarr;
-        System &rarr; Check for updates. The update keeps the package you installed
-        (GOTO, or GOTO + ON POINT). To switch packages, flash the other factory image
-        over USB as above.
+        <strong>From v1.5.0 or v1.6.0, install v1.7.0 over USB</strong>, using the steps
+        above. Settings &rarr; System &rarr; Check for Updates does offer v1.7.0, but the
+        Wi-Fi download currently stops with “Update failed” and leaves the device as it
+        was. Version 1.7.0 includes a fix for later updates.
       </p>
+      <p>
+        After the update, each book is laid out again the first time you open it. If you
+        may go back to v1.6.0, copy the card’s <code>/.crosspoint</code> folder first:
+        books opened on v1.7.0 can lose their saved position, and two Power button
+        settings return to their defaults.
+      </p>
+      <p>To switch packages, flash the other factory image over USB as above.</p>
     </section>
 
     <hr class="rule" />
@@ -156,6 +163,7 @@ const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d
       <ul class="install__list">
         <li><strong>esptool can’t connect.</strong> Hold the <strong>left navigation button</strong> while you plug in the USB cable (it doubles as the boot-select pin), keep holding for a second, then run the flash command again. Release once it starts writing.</li>
         <li><strong>Wrong or missing port.</strong> Try a different USB-C cable (many are charge-only), a different port, and re-check the port name while the device is plugged in.</li>
+        <li><strong>The port disappears while the X4 Pro is docked.</strong> On the X4 Pro, open File Transfer → USB Drive, then eject it. That brought the port back in testing. The cause is not yet known.</li>
         <li><strong>Permission denied on Linux.</strong> Add yourself to the <code>dialout</code> group (<code>sudo usermod -aG dialout $USER</code>), then log out and back in.</li>
         <li><strong>It flashed but looks frozen.</strong> Give the first e-ink refresh a few seconds; if still stuck, re-run the flash command (it is safe to repeat).</li>
       </ul>
@@ -170,7 +178,7 @@ const sha256 = '68daf50cb3dae748e68e3c6aab358b64fd2c4187e9750785b87d71ce89d9596d
     </p>
 
     <p class="install__note">
-      Release v1.5.0 · XTEINK X4 Pro (ESP32-S3). v1.5.0 is for the X4 Pro only; the
+      Release v1.7.0 · XTEINK X4 Pro (ESP32-S3). v1.7.0 is for the X4 Pro only; the
       original XTEINK X4 stays on v1.4.0, installed from microSD with its own
       <a href="/desk/goto/install/">guide</a>.
     </p>
