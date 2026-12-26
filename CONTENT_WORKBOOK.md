@@ -16,6 +16,9 @@ For personal and introductory writing, Archieval writes the first draft. Editing
 For work-related writing, structure can be proposed first. Claims must remain attributable to
 the supplied project material, and missing outcomes must stay missing rather than being inferred.
 
+Every future DESK project entry carries a transparent, project-specific acknowledgment of human
+direction, AI collaboration, and relevant third-party foundations.
+
 ## Homepage prompts
 
 ### Cover note

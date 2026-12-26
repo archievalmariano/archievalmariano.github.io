@@ -163,6 +163,21 @@ const gallery = [
         </figure>
       </div>
     </section>
+
+    <hr class="rule" />
+    <section class="tools__section">
+      <h2>Notes</h2>
+      <p>
+        I decided what belongs in Tools, and what doesn’t, using ChatGPT as a sounding
+        board. I tested it on both the X4 and X4 Pro. Claude wrote the code, and Codex
+        reviewed it. More on that arrangement in <a href="/desk/field-notes/make-no-mistakes-adds-the-monkey/">“Make no mistakes,” adds the monkey</a>.
+      </p>
+      <p class="tools__more">
+        Tools is built on <a href="https://github.com/crosspoint-reader/crosspoint-reader" target="_blank" rel="noopener">CrossPoint Reader <span aria-hidden="true">↗</span></a>,
+        the open-source firmware maintained by its own community. Philippine holidays follow
+        Proclamations No. 1006 and No. 1427.
+      </p>
+    </section>
   </section>
 </BaseLayout>
 
@@ -251,6 +266,9 @@ const gallery = [
     color: var(--ink-soft);
     max-width: 42rem;
     margin: 0;
+  }
+  .tools__section .tools__more {
+    margin-top: var(--space-sm);
   }
   .tools__section .tools__aside {
     margin-top: var(--space-md);
