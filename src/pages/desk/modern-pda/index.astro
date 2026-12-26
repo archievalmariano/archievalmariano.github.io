@@ -1,0 +1,586 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import imgHero from '../../../assets/photos/modern-pda-01-home-x4pro.jpg';
+import imgMore from '../../../assets/modern-pda/more.png';
+import imgDogear from '../../../assets/modern-pda/dogear.png';
+import imgTogo from '../../../assets/modern-pda/togo.png';
+import imgIcons from '../../../assets/modern-pda/icons.png';
+
+const release = 'https://github.com/archievalmariano/crosspoint-reader/releases';
+const version = 'v1.7.0';
+const releaseNotes = `${release}/tag/${version}`;
+const downloads = `${release}/download/${version}`;
+const crosspoint = 'https://github.com/crosspoint-reader/crosspoint-reader';
+
+// Every v1.7.0 package includes the theme. Digests: the release's own assets.
+const fullPackage = {
+  name: 'GOTO + ON POINT + DOGEAR',
+  file: 'firmware-x4pro-gpd.factory.bin',
+  identity: '2.1.0-A1.7.0-GPD',
+  sha256: 'a7d54bc7a1fb49b895fb0d2b991c5934dd3522f72b87d20340fa3133435a4fd7',
+};
+const otherPackages = [
+  {
+    name: 'GOTO',
+    file: 'firmware-x4pro-g.factory.bin',
+    identity: '2.1.0-A1.7.0-G',
+    sha256: '6e35d84362e9e98d21499b2e43e2acbff4d79ace808ab3a6a1673f3dec664349',
+  },
+  {
+    name: 'ON POINT',
+    file: 'firmware-x4pro-p.factory.bin',
+    identity: '2.1.0-A1.7.0-P',
+    sha256: '4e58b4e083907061a1b1fcb54dabbcabe5dca17da84161658ded59d109d470d7',
+  },
+  {
+    name: 'GOTO + ON POINT',
+    file: 'firmware-x4pro-gp.factory.bin',
+    identity: '2.1.0-A1.7.0-GP',
+    sha256: 'fda39e3dd7b0082d0f1e8c11bc7a43d92d41b56f2709dd6e6bea9de1af2505c8',
+  },
+  {
+    name: 'GOTO + DOGEAR',
+    file: 'firmware-x4pro-gd.factory.bin',
+    identity: '2.1.0-A1.7.0-GD',
+    sha256: '015dc1b8076917753ce438a388fa9c32eda8d97bde7f3f9ffcc0981f98064c6b',
+  },
+  {
+    name: 'ON POINT + DOGEAR',
+    file: 'firmware-x4pro-pd.factory.bin',
+    identity: '2.1.0-A1.7.0-PD',
+    sha256: 'db07ddb33993bdd8e3fba31a10d886751d3c49c935efff2e43defcd7111e506a',
+  },
+];
+
+const apps = [
+  {
+    src: imgDogear,
+    alt: 'The DOGEAR cover for 21 to 27 December 2026, led by Beatrix Potter.',
+    caption: 'DOGEAR, opened from Home.',
+  },
+  {
+    src: imgTogo,
+    alt: 'The first of ten stories in the TOGO edition for Wednesday 23 December, credited to GMA News.',
+    caption: 'TOGO, the evening edition of GOTO.',
+  },
+  {
+    src: imgMore,
+    alt: 'The More screen, listing Calendar and Clock under Tools with their icons.',
+    caption: 'More holds what doesn’t fit on Home.',
+  },
+];
+---
+
+<BaseLayout
+  title="Modern PDA — CrossPoint Reader Theme for XTEINK X4 Pro | Archieval Mariano"
+  description="Modern PDA is an optional CrossPoint Reader theme for the XTEINK X4 Pro. It brings the PDA home screen to e-ink, with your current book first and your apps in one grid."
+>
+  <section class="wrap mp">
+    <p class="mp__back"><a href="/desk/">&larr; Desk</a></p>
+    <header class="mp__head">
+      <p class="eyebrow">Project</p>
+      <h1>Modern PDA</h1>
+      <p class="mp__tagline">Reimagined for e-ink.</p>
+    </header>
+
+    <p class="mp__lede">
+      Modern PDA is an optional theme for CrossPoint Reader on the XTEINK X4 Pro. It
+      brings back the home screen of the personal digital assistant, with the book
+      you’re reading at the top and your apps in a grid of icons beneath it.
+    </p>
+
+    <figure class="mp__hero">
+      <Image
+        src={imgHero}
+        alt="An XTEINK X4 Pro lying on a white mechanical keyboard, showing Modern PDA Home: a card for Dune Messiah by Frank Herbert with a Resume button, above nine icons for Library, Files, Transfer, DOGEAR, TOGO, ON POINT, Calculator, Settings and More."
+        widths={[480, 720, 960]}
+        sizes="(max-width: 40rem) 92vw, 30rem"
+        format="webp"
+        quality={76}
+        loading="eager"
+      />
+      <figcaption>Modern PDA running on the XTEINK X4 Pro, December 2026.</figcaption>
+    </figure>
+
+    <section class="mp__section">
+      <h2>Concept</h2>
+      <p>
+        My first smartphone was a Nokia N70. Then came a Sony Ericsson P990i, several
+        BlackBerrys and, eventually, a Palm Pre. I have a particular fondness for that
+        period in personal computing, when handheld devices still had distinct
+        personalities.
+      </p>
+      <p>
+        Curiously, it was PalmOS, an operating system I barely experienced myself, that
+        became the main visual inspiration for Modern PDA.
+      </p>
+      <p>
+        There was something about those little monochrome icons and application launchers
+        that felt particularly suited to e-ink. The idea wasn’t to recreate an old
+        operating system, but to bring some of its character to a device I already enjoyed
+        using.
+      </p>
+      <p>It is, after all, still an e-reader.</p>
+    </section>
+
+    <hr class="rule" />
+    <section class="mp__section">
+      <h2>Drawn for e-ink</h2>
+      <p>
+        The X4 Pro’s screen is 480 by 800 pixels, and Modern PDA is drawn for it in black
+        and white. E-ink refreshes slowly, so nothing slides or fades. A selected icon
+        turns white on black, and a selected book gets an outline.
+      </p>
+      <p>
+        Reading comes first. The current book sits at the top, with a Resume button
+        beside its cover, and everything else waits below. CrossPoint Reader’s own
+        reading screen is unchanged.
+      </p>
+      <p>
+        The icons are original. Each is a 32-pixel drawing, doubled in size on Home, with
+        a heavy outline, finer detail inside, and a checkerboard where a grey would be.
+      </p>
+      <figure class="mp__icons">
+        <Image src={imgIcons} alt="Thirteen pixel icons in two rows, black on white and white on black: Library, Files, Transfer, Settings, More, OPDS, GOTO, DOGEAR, ON POINT, Calendar, Calculator, Clock and Resume." widths={[876, 1752]} sizes="(max-width: 48rem) 92vw, 42rem" format="png" loading="lazy" />
+        <figcaption>The icon set, in its normal and selected states.</figcaption>
+      </figure>
+    </section>
+
+    <hr class="rule" />
+    <section class="mp__section">
+      <h2>A place for the apps</h2>
+      <p>
+        <a href="/desk/dogear/">DOGEAR</a>, <a href="/desk/goto/">GOTO/TOGO</a> and
+        <a href="/desk/on-point/">ON POINT</a> usually sit in the Apps menu, one level
+        down. In Modern PDA, the ones you have installed appear on Home, always in the
+        same order. <a href="/desk/tools/">Tools</a> fill the space that’s left, and
+        More holds the rest.
+      </p>
+      <p>
+        Tap anything to open it, and Back returns you to Home. The two side buttons step
+        through the book and every icon in turn.
+      </p>
+      <div class="mp__gallery">
+        {
+          apps.map((shot) => (
+            <figure>
+              <Image src={shot.src} alt={shot.alt} width={480} format="png" loading="lazy" />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <hr class="rule" />
+    <section class="mp__section">
+      <h2>Supported hardware</h2>
+      <p>
+        Modern PDA is for the <strong>XTEINK X4 Pro only</strong>, from version 1.7.0. The
+        original XTEINK X4 stays on v1.4.0, which does not include the theme. Not sure
+        which you have? The X4 Pro has a touchscreen and a warm/cool frontlight; the
+        original X4 does not.
+      </p>
+      <p class="mp__install-more">
+        <a href="https://go.sjv.io/0G7zZN" target="_blank" rel="sponsored noopener noreferrer">XTEINK official store <span aria-hidden="true">↗</span></a><br />
+        Affiliate link. I may earn a commission on qualifying purchases.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="mp__section" id="download">
+      <h2>Download</h2>
+      <p>
+        Modern PDA comes with every v1.7.0 package, so choose one by the apps you want.
+        Tools is in all of them. Each is a factory image, installed over USB.
+      </p>
+
+      <div class="mp__packages">
+        <article class="mp__package">
+          <h3 class="mp__package-name">
+            {fullPackage.name} <span class="mp__package-method">· XTEINK X4 Pro · USB flashing</span>
+          </h3>
+          <dl class="mp__meta">
+            <div><dt>Release</dt><dd>{version} · CrossPoint 2.1.0 + Apps 1.7.0</dd></div>
+            <div><dt>On-device identity</dt><dd>{fullPackage.identity}</dd></div>
+          </dl>
+          <p class="mp__actions">
+            <a class="mp__download" href={`${downloads}/${fullPackage.file}`}>Download for XTEINK X4 Pro</a>
+          </p>
+          <p class="mp__links">
+            <code>{fullPackage.file}</code>
+            <span aria-hidden="true">·</span>
+            <a href={releaseNotes} target="_blank" rel="noopener">Release notes</a>
+          </p>
+          <p class="mp__sha">
+            <span class="mp__sha-label">SHA-256</span>
+            <code>{fullPackage.sha256}</code>
+          </p>
+        </article>
+        <article class="mp__package">
+          <h3 class="mp__package-name">Other packages <span class="mp__package-method">· same release, fewer apps</span></h3>
+          <ul class="mp__others">
+            {
+              otherPackages.map((pkg) => (
+                <li>
+                  <a href={`${downloads}/${pkg.file}`}>{pkg.name}</a>
+                  <span class="mp__package-method">· {pkg.identity}</span>
+                  <p class="mp__sha">
+                    <span class="mp__sha-label">SHA-256</span>
+                    <code>{pkg.sha256}</code>
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+      <p class="mp__install-more">
+        The full package was tested on an X4 Pro before release, with a brief check of
+        DOGEAR itself. The other five passed automated checks only. You can verify any download against the
+        <a href={`${downloads}/SHA256SUMS-X4PRO-SHIPPED.txt`}>shipped X4 Pro checksum manifest</a>.
+      </p>
+
+      <h3 class="mp__sub">Installing over USB</h3>
+      <ol class="mp__steps">
+        <li>Download the factory image for the package you want.</li>
+        <li>
+          Connect the X4 Pro over USB and find its port. On macOS it looks like
+          <code>/dev/cu.usbmodem101</code>.
+        </li>
+        <li>
+          In the folder that holds the download, flash it at <code>0x0</code> with
+          esptool, replacing the port, and the file name if you chose another package.
+          <pre class="mp__code"><code>esptool --chip esp32s3 --port /dev/cu.usbmodem101 --baud 921600 write_flash 0x0 {fullPackage.file}</code></pre>
+        </li>
+        <li>After it restarts, connect to Wi-Fi once so the X4 Pro can set its clock.</li>
+      </ol>
+      <p class="mp__install-more">
+        The <a href="/desk/goto/install/x4-pro/">X4 Pro USB guide</a> covers installing
+        esptool, finding the port on Linux and Windows, and troubleshooting. It is written
+        for GOTO, and the steps are the same with any package on this page.
+      </p>
+      <p class="mp__limitation">
+        Flashing a factory image replaces the internal firmware and may reset settings and
+        saved Wi-Fi. Your microSD card is not affected.
+      </p>
+
+      <h3 class="mp__sub">Updating from v1.5.0 or v1.6.0</h3>
+      <p>
+        <strong>Install v1.7.0 over USB, using the steps above.</strong> These versions do
+        offer v1.7.0 under Check for Updates, but the Wi-Fi download currently stops with
+        “Update failed” and leaves the device as it was. Version 1.7.0 includes a fix for
+        later updates.
+      </p>
+      <p class="mp__limitation">
+        After the update, each book is laid out again the first time you open it. If you
+        may go back to v1.6.0, copy the card’s <code>/.crosspoint</code> folder first:
+        books opened on v1.7.0 can lose their saved position.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="mp__section">
+      <h2>Enabling Modern PDA</h2>
+      <p>The theme is off until you choose it.</p>
+      <ol class="mp__steps">
+        <li>Open <strong>Settings → Display → UI Theme</strong>.</li>
+        <li>Select <strong>Modern PDA</strong>.</li>
+        <li>Return to Home.</li>
+      </ol>
+      <p class="mp__install-more">
+        To go back, choose another theme from the same menu.
+      </p>
+      <p class="mp__limitation">
+        The side buttons move the selection, but opening it takes a touch. To open items
+        with a button instead, go to Settings → Controls and set Tap under Home Button
+        Gestures, or Short click under Power button, to Confirm.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="mp__section">
+      <h2>Notes</h2>
+      <p>
+        Modern PDA is an independent project built on
+        <a href={crosspoint} target="_blank" rel="noopener">CrossPoint Reader <span aria-hidden="true">↗</span></a>,
+        the open-source firmware maintained by its own community. It is a theme, not an
+        operating system or an app in its own right, and it is not affiliated with Palm.
+      </p>
+      <p>
+        I directed the design and tested it on my own X4 Pro. Claude drew the icons and
+        wrote the code, and Codex reviewed it. More on that arrangement in
+        <a href="/desk/field-notes/make-no-mistakes-adds-the-monkey/">“Make no mistakes,” adds the monkey</a>.
+      </p>
+      <p class="mp__limitation">
+        In testing, the X4 Pro’s USB connection sometimes disappeared while it was docked.
+        Opening File Transfer → USB Drive and then ejecting it brought it back. The cause
+        is not yet known.
+      </p>
+    </section>
+
+    <p class="mp__note">
+      Part of Archieval Mariano’s e-ink / CrossPoint projects. Book titles and covers
+      belong to their respective owners.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .mp {
+    max-width: var(--measure);
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+  .mp__back {
+    font-size: var(--step--1);
+    margin: 0 0 var(--space-md);
+  }
+  .mp__head {
+    border-bottom: var(--heavy-rule);
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+  .mp__head h1 {
+    font-size: var(--step-3);
+    letter-spacing: 0.02em;
+    margin-top: var(--space-xs);
+  }
+  .mp__tagline {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    margin: var(--space-sm) 0 0;
+  }
+  .mp__lede {
+    font-size: var(--step-0);
+    line-height: 1.72;
+    color: var(--ink);
+    max-width: 42rem;
+    margin-bottom: var(--space-lg);
+  }
+  .mp__hero {
+    margin: 0 0 var(--space-lg);
+    max-width: 30rem;
+  }
+  .mp__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-lg);
+  }
+  .mp__gallery figure {
+    margin: 0;
+  }
+  .mp__hero img,
+  .mp__gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .mp__hero figcaption,
+  .mp__gallery figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+  .mp__section {
+    margin-block: var(--space-lg);
+  }
+  .mp__section h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-xs);
+  }
+  .mp__section p {
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+  }
+  .mp__section p + p {
+    margin-top: var(--space-sm);
+  }
+  .mp__steps {
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+  }
+
+  /* Download */
+  .mp__packages {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+  .mp__package {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--rule);
+  }
+  .mp__package:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .mp__package-name {
+    font-size: var(--step-0);
+    margin: 0;
+  }
+  .mp__package-method {
+    color: var(--ink-faint);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .mp__meta {
+    margin: var(--space-md) 0 0;
+    display: grid;
+    gap: var(--space-xs) var(--space-md);
+  }
+  .mp__meta div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em var(--space-sm);
+    align-items: baseline;
+  }
+  .mp__meta dt {
+    color: var(--ink-faint);
+    font-size: var(--step--1);
+    letter-spacing: 0.03em;
+    min-width: 12rem;
+  }
+  .mp__meta dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--step-0);
+  }
+  .mp__actions {
+    margin: var(--space-md) 0 0 !important;
+  }
+  .mp__download {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    border: var(--heavy-rule);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .mp__download:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .mp__links {
+    margin: var(--space-md) 0 0 !important;
+    color: var(--ink-faint) !important;
+    font-size: var(--step--1);
+  }
+  .mp__links span {
+    margin: 0 0.5em;
+    color: var(--rule);
+  }
+  .mp__sha {
+    margin: var(--space-sm) 0 0 !important;
+    font-size: var(--step--1);
+  }
+  .mp__sha-label {
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin-right: 0.6em;
+  }
+  .mp__sha code,
+  .mp__links code,
+  .mp__steps code,
+  .mp__code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.82em;
+    word-break: break-all;
+    color: var(--ink);
+  }
+  .mp__code {
+    display: block;
+    margin: var(--space-xs) 0;
+    padding: var(--space-sm);
+    background: var(--paper-raised);
+    white-space: pre-wrap;
+  }
+  .mp__install-more {
+    margin: var(--space-sm) 0 0 !important;
+  }
+  .mp__limitation {
+    margin: var(--space-md) 0 0 !important;
+    color: var(--ink-faint) !important;
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 40rem) {
+    .mp__gallery {
+      gap: var(--space-md) var(--space-sm);
+    }
+    .mp__meta dt {
+      min-width: 0;
+    }
+  }
+
+  .mp__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block: var(--space-md) 0;
+  }
+  .mp__icons {
+    margin: var(--space-md) 0 0;
+    max-width: 42rem;
+  }
+  .mp__icons img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: clamp(0.5rem, 2vw, 1.25rem);
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .mp__icons figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+  .mp__section .mp__sub {
+    margin: var(--space-lg) 0 var(--space-xs);
+    font-size: var(--step-0);
+  }
+  .mp__others {
+    list-style: none;
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+  .mp__others .mp__sha {
+    margin-top: 0.2rem;
+  }
+  .mp__limitation code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.85em;
+  }
+  .mp__section a:not(.mp__download) {
+    --accent: var(--accent-ink);
+    --rule: currentColor;
+  }
+  .mp__note {
+    margin-top: var(--space-lg);
+    max-width: 42rem;
+    color: var(--ink-faint);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+  @media (max-width: 30rem) {
+    .mp__gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
