@@ -1,3 +1,15 @@
+/* Newsreader's latin file has O and a combining macron but no Ō, so browsers build the letter
+   from the two and misplace the macron. This takes Ō ready-made from the latin-ext file.
+   Used only where BÙ SHUŌ is set in the serif. */
+@font-face {
+  font-family: 'Newsreader Macron';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+014C;
+}
+
 /* ============================================================
    Design tokens
    Editorial, restrained. Serif for reading, sans for metadata.

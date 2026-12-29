@@ -1,0 +1,439 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import imgHero from '../../../assets/photos/bushuo-01-card-x4pro.jpg';
+import imgHome from '../../../assets/photos/bushuo-02-home-x4pro.jpg';
+import imgIcon from '../../../assets/bushuo/icon.png';
+
+const releasePage = 'https://github.com/archievalmariano/crosspoint-reader/releases/tag/v1.8.0';
+const crosspoint = 'https://github.com/crosspoint-reader/crosspoint-reader';
+
+// Copied from the released study pack, revision 0.2.2.
+const toneSet = [
+  { hanzi: '妈', pinyin: 'mā', meaning: 'mom' },
+  { hanzi: '麻', pinyin: 'má', meaning: 'to feel numb' },
+  { hanzi: '马', pinyin: 'mǎ', meaning: 'horse' },
+  { hanzi: '骂', pinyin: 'mà', meaning: 'to scold' },
+];
+---
+
+<BaseLayout
+  title="BÙ SHUŌ (不说) — Mandarin Flashcards for XTEINK X4 Pro | Archieval Mariano"
+  description="BÙ SHUŌ (不说) is a small, touch-only Mandarin flashcard app for the XTEINK X4 Pro, with 51 vocabulary cards and ten short sentences. It comes in an optional Modern PDA firmware release, v1.8.0."
+>
+  <section class="wrap bs">
+    <p class="bs__back"><a href="/desk/">&larr; Desk</a></p>
+    <header class="bs__head">
+      <p class="eyebrow">Project</p>
+      <h1 lang="zh-Latn-pinyin">BÙ SHUŌ</h1>
+      <p class="bs__tagline"><span lang="zh-Hans">不说</span> · Mandarin flashcards for the XTEINK X4 Pro</p>
+    </header>
+
+    <figure class="bs__hero">
+      <Image
+        src={imgHero}
+        alt="An XTEINK X4 Pro lying on a laptop, showing a BÙ SHUŌ card in Pronunciation practice: 我们, wǒmen, we; us. Below are the ratings Again, Almost, and Got it, then Continue and Skip."
+        widths={[480, 720, 960]}
+        sizes="(max-width: 40rem) 92vw, 30rem"
+        format="webp"
+        quality={78}
+        loading="eager"
+      />
+      <figcaption>A revealed card on the X4 Pro, running a v1.8.0 build, 29 December 2026.</figcaption>
+    </figure>
+
+    <section class="bs__section">
+      <h2>Concept</h2>
+      <p>
+        My first encounter with Mandarin was a semester-long class in college. Our
+        instructor taught entirely in Mandarin, without speaking English. I finished the
+        course having retained very little of the language.
+      </p>
+      <p>
+        Years later, I started learning Mandarin again through Duolingo. This time, I was
+        beginning to recognize words through sound and context, but the written language was
+        another matter. I could know a word when I heard it and still struggle to recognize
+        its characters or recall its tones.
+      </p>
+      <p>
+        <span lang="zh-Latn-pinyin">BÙ SHUŌ</span> began as a way to practice that missing
+        connection. A small Mandarin flashcard app for the XTEINK X4 Pro, built around
+        reading, remembering, and revealing an answer.
+      </p>
+      <p>
+        The name means “don’t speak.” The app neither speaks nor listens. Instead, you look
+        at the characters on the screen, try to recall their meaning and pronunciation, then
+        reveal the answer.
+      </p>
+      <p>
+        I wanted it to feel less like another language-learning platform and more like a
+        little practice book. Something I could open when I felt like studying, without
+        streaks to maintain, targets to meet, or reminders asking me to return.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="bs__section">
+      <h2>The cards</h2>
+      <p>
+        Every card starts with a Chinese word or character. The pinyin and English meaning
+        stay hidden until you reveal them.
+      </p>
+      <p>
+        There are two ways to practice. Recognition asks what the Chinese means;
+        Pronunciation asks you to recall its pinyin and tones. You rate your answer Again,
+        Almost, or Got it, then move on. At the end, you can revisit the cards you missed.
+      </p>
+      <p>
+        The first collection has 51 vocabulary cards and ten short sentences, drawing on
+        beginner Mandarin and HSK vocabulary. Some words are there because they look alike;
+        others because they sound alike. The four tones of
+        <span lang="zh-Latn-pinyin">ma</span>, for example, appear together as
+        <span lang="zh-Hans">妈</span>, <span lang="zh-Hans">麻</span>,
+        <span lang="zh-Hans">马</span>, and <span lang="zh-Hans">骂</span>.
+      </p>
+      <dl class="bs__cards">
+        {
+          toneSet.map((card) => (
+            <div>
+              <dt lang="zh-Hans">{card.hanzi}</dt>
+              <dd lang="zh-Latn-pinyin">{card.pinyin}</dd>
+              <dd>{card.meaning}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="bs__example">
+        From the sentences: <span lang="zh-Hans">妈妈骂马吗？</span>
+        <span lang="zh-Latn-pinyin">Māma mà mǎ ma?</span> Is Mom scolding the horse? Chinese
+        and English by FeuDRenais on Tatoeba
+        (<a href="https://tatoeba.org/en/sentences/show/510212" target="_blank" rel="noopener">#510212 <span aria-hidden="true">↗</span></a>,
+        <a href="https://tatoeba.org/en/sentences/show/510213" target="_blank" rel="noopener">#510213 <span aria-hidden="true">↗</span></a>),
+        <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a>,
+        with “Mother” changed to “Mom.”
+      </p>
+      <p>
+        It’s a small beginning, not a complete curriculum. The idea is to spend a little more
+        time actually looking at the language.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="bs__section">
+      <h2>Made for touch</h2>
+      <p>
+        Everything in <span lang="zh-Latn-pinyin">BÙ SHUŌ</span> is a control on the screen,
+        in portrait. The X4 Pro’s side buttons do nothing inside the app, while Power and
+        Home work as they always do.
+      </p>
+      <p>
+        A rating takes two taps, one to choose it and another to continue, so a stray touch
+        doesn’t answer for you. The screen is redrawn only when something on it changes,
+        which suits e-paper.
+      </p>
+      <p>
+        The icon is <span lang="zh-Hans">中</span>, the first character of
+        <span lang="zh-Hans">中文</span>, the Chinese language. It follows the same rules as
+        the rest of Modern PDA’s icons, with a heavy outline and a checkerboard where a grey
+        would be.
+      </p>
+      <figure class="bs__icon">
+        <Image src={imgIcon} alt="The 中 icon drawn in pixels, twice: black on white, and white on black." widths={[576, 1152]} sizes="(max-width: 28rem) 92vw, 24rem" format="png" loading="lazy" />
+        <figcaption>The <span lang="zh-Hans">中</span> icon, in its normal and selected states.</figcaption>
+      </figure>
+    </section>
+
+    <hr class="rule" />
+    <section class="bs__section">
+      <h2>Nothing to keep up with</h2>
+      <p>
+        Leaving out the streaks, reminders, and rewards was a choice. Not saving your
+        progress wasn’t part of it. That was deferred from this release.
+      </p>
+      <p>
+        For now, Continue returns you to the same card until the reader restarts. The cards
+        you rated Again are forgotten when you leave or start a new practice.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="bs__section">
+      <h2>Inside Modern PDA</h2>
+      <p>
+        <span lang="zh-Latn-pinyin">BÙ SHUŌ</span> lives inside
+        <a href="/desk/modern-pda/">Modern PDA</a>, my customized interface for CrossPoint
+        Reader on the X4 Pro. It has its own place on Home, alongside the other applications
+        I’ve worked on. If you use OPDS servers or Plugins, it may be under More instead.
+      </p>
+      <figure class="bs__home">
+        <Image
+          src={imgHome}
+          alt="An XTEINK X4 Pro standing in a dock in a dark room, showing Modern PDA Home: Dune Messiah by Frank Herbert above nine icons. BÙ SHUŌ, with its 中 icon, is selected at the lower left."
+          widths={[384, 576, 768]}
+          sizes="(max-width: 28rem) 92vw, 24rem"
+          format="webp"
+          quality={76}
+          loading="lazy"
+        />
+        <figcaption>
+          BÙ SHUŌ on Modern PDA Home, on a test build from before the release, 29 December
+          2026.
+        </figcaption>
+      </figure>
+      <p>
+        The same firmware also includes GOTO and TOGO, DOGEAR, and ON POINT, with Calculator,
+        Calendar, and Clock available under More.
+      </p>
+      <dl class="bs__meta">
+        <div><dt><a href="/desk/goto/">GOTO / TOGO</a></dt><dd>Morning and evening news briefing</dd></div>
+        <div><dt><a href="/desk/dogear/">DOGEAR</a></dt><dd>Weekly reading digest</dd></div>
+        <div><dt><a href="/desk/on-point/">ON POINT</a></dt><dd>Offline departure board for buses</dd></div>
+        <div><dt><a href="/desk/tools/">Tools</a></dt><dd>Calculator, Calendar, and Clock</dd></div>
+      </dl>
+      <p class="bs__after">
+        <span lang="zh-Latn-pinyin">BÙ SHUŌ</span> isn’t a separate app you install onto the
+        reader. It comes as an optional firmware version, with its study files on the microSD
+        card. The standard Modern PDA release remains available for anyone who doesn’t need
+        it.
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="bs__section" id="download">
+      <h2>Download</h2>
+      <p>
+        <span lang="zh-Latn-pinyin">BÙ SHUŌ</span> is available as an optional X4 Pro-only
+        Modern PDA v1.8.0 firmware release, with matching study files for the memory card.
+        The ordinary v1.7.0 release remains the latest for standard users.
+      </p>
+      <p>
+        The release page has the downloads, installation instructions, and technical
+        limitations.
+      </p>
+      <p class="bs__actions">
+        <a class="bs__download" href={releasePage} target="_blank" rel="noopener">Get v1.8.0 on GitHub <span aria-hidden="true">↗</span></a>
+      </p>
+    </section>
+
+    <hr class="rule" />
+    <section class="bs__section">
+      <h2>Notes</h2>
+      <p>
+        <span lang="zh-Latn-pinyin">BÙ SHUŌ</span> is an independent project built on
+        <a href={crosspoint} target="_blank" rel="noopener">CrossPoint Reader <span aria-hidden="true">↗</span></a>,
+        the open-source firmware maintained by its own community.
+      </p>
+      <p>
+        The concept, product direction, and editorial decisions are mine, and I tested and
+        accepted the app on my own X4 Pro. ChatGPT contributed to the product direction,
+        editorial development, and release decisions. Claude handled the engineering, AI
+        helped prepare the study content, and Codex reviewed the work independently. More on
+        that arrangement in
+        <a href="/desk/field-notes/make-no-mistakes-adds-the-monkey/">“Make no mistakes,” adds the monkey</a>.
+      </p>
+      <p>
+        No fluent Mandarin reader has independently reviewed the study content.
+      </p>
+      <p>
+        Word meanings and pinyin are adapted from
+        <a href="https://www.mdbg.net/chinese/dictionary?page=cedict" target="_blank" rel="noopener">CC-CEDICT <span aria-hidden="true">↗</span></a>
+        (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>).
+        Sentences come from
+        <a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba <span aria-hidden="true">↗</span></a>
+        (<a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a>),
+        some of them edited. The Chinese type in the app is a subset of
+        <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans CJK SC <span aria-hidden="true">↗</span></a>
+        (SIL OFL 1.1).
+      </p>
+    </section>
+
+    <p class="bs__note">
+      Part of Archieval Mariano’s e-ink / CrossPoint projects. Book titles and covers
+      belong to their respective owners.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .bs {
+    max-width: var(--measure);
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+  .bs__back {
+    font-size: var(--step--1);
+    margin: 0 0 var(--space-md);
+  }
+  .bs__head {
+    border-bottom: var(--heavy-rule);
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+  .bs__head h1 {
+    font-family: 'Newsreader Macron', var(--font-serif);
+    font-size: var(--step-3);
+    letter-spacing: 0.02em;
+    margin-top: var(--space-xs);
+  }
+  .bs__tagline {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    margin: var(--space-sm) 0 0;
+  }
+  .bs__hero {
+    margin: 0 0 var(--space-lg);
+    max-width: 30rem;
+  }
+  .bs__home {
+    margin: var(--space-md) 0;
+    max-width: 24rem;
+  }
+  .bs__hero img,
+  .bs__home img,
+  .bs__icon img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .bs__icon {
+    margin: var(--space-md) 0 0;
+    max-width: 24rem;
+  }
+  .bs__hero figcaption,
+  .bs__home figcaption,
+  .bs__icon figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+  .bs__section {
+    margin-block: var(--space-lg);
+  }
+  .bs__section h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-xs);
+  }
+  .bs__section p {
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+  }
+  .bs__section p + p {
+    margin-top: var(--space-sm);
+  }
+
+  /* Four cards from the deck, set as text */
+  .bs__cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 42rem;
+    margin: var(--space-md) 0 0;
+    border-block: 1px solid var(--rule);
+  }
+  .bs__cards div {
+    padding: var(--space-sm);
+    border-left: 1px solid var(--rule);
+  }
+  .bs__cards div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .bs__cards dt {
+    font-size: var(--step-3);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .bs__cards dd {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .bs__cards dt + dd {
+    font-size: var(--step-0);
+    color: var(--ink);
+  }
+
+  .bs__meta {
+    margin: var(--space-md) 0 0;
+    display: grid;
+    gap: var(--space-xs) var(--space-md);
+  }
+  .bs__meta div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em var(--space-sm);
+    align-items: baseline;
+  }
+  .bs__meta dt {
+    color: var(--ink-faint);
+    font-size: var(--step--1);
+    letter-spacing: 0.03em;
+    min-width: 12rem;
+  }
+  .bs__meta dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--step-0);
+  }
+  .bs__section .bs__example {
+    margin: var(--space-sm) 0 var(--space-md);
+    color: var(--ink-faint);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+  .bs__section .bs__after {
+    margin-top: var(--space-md);
+  }
+  .bs__section .bs__actions {
+    margin-top: var(--space-md);
+  }
+  .bs__download {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    border: var(--heavy-rule);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bs__download:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .bs a:not(.bs__download) {
+    --accent: var(--accent-ink);
+    --rule: currentColor;
+  }
+  .bs__note {
+    margin-top: var(--space-lg);
+    max-width: 42rem;
+    color: var(--ink-faint);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 40rem) {
+    .bs__meta dt {
+      min-width: 0;
+    }
+  }
+  @media (max-width: 30rem) {
+    .bs__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bs__cards div:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .bs__cards div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+</style>

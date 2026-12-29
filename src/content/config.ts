@@ -71,7 +71,9 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      nameLang: z.string().optional(), // BCP 47 tag when the name isn't in English, e.g. "zh-Hans"
       subtitle: z.string().optional(),
+      subtitleLang: z.string().optional(), // as nameLang, e.g. "zh-Latn-pinyin"
       slug: z.string(), // landing page lives at /desk/{slug}/
       purpose: z.string(),
       // Optional longer summary, shown only when the project is the featured

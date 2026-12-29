@@ -13,6 +13,7 @@ import { isPublished, deskCollections } from '../../data/desk';
 type Entry = {
   href: string;
   title: string;
+  titleLang?: string;
   description: string;
   subtitle?: string; // editorial lead; falls back to description
   image?: ImageMetadata;
@@ -65,6 +66,7 @@ const projectCandidates = (
   item: {
     href: `/desk/${p.data.slug}/`,
     title: p.data.name,
+    titleLang: p.data.nameLang,
     description: p.data.purpose,
     image: p.data.heroImage,
     imageAlt: p.data.heroAlt ?? '',
@@ -121,7 +123,7 @@ for (const c of deskCollections) {
 
 <BaseLayout
   title="Desk — Archieval Mariano"
-  description="Things from my digital desk that I’ve decided to share: Taya, a bill-splitting web app, plus DOGEAR, a weekly literary digest, ON POINT, an offline departure board, GOTO, a limited news reader, and Tools, a calendar, calculator and clock, for XTEINK e-ink devices."
+  description="Things from my digital desk that I’ve decided to share: Taya, a bill-splitting web app, plus BÙ SHUŌ, a set of Mandarin flashcards, DOGEAR, a weekly literary digest, ON POINT, an offline departure board, GOTO, a limited news reader, and Tools, a calendar, calculator and clock, for XTEINK e-ink devices."
 >
   <section class="wrap page-head">
     <p class="page-head__chapter"><span>04</span> Desk</p>
@@ -167,7 +169,7 @@ for (const c of deskCollections) {
                     </div>
                   )}
                   <div class="desk-entry__body">
-                    <h3 class="desk-entry__title">{item.title}</h3>
+                    <h3 class="desk-entry__title" lang={item.titleLang}>{item.title}</h3>
                     {section.editorial ? (
                       item.subtitle && <p class="desk-entry__subtitle">{item.subtitle}</p>
                     ) : (
@@ -316,7 +318,7 @@ for (const c of deskCollections) {
 
   .desk-entry__title {
     margin: 0;
-    font-family: var(--font-serif);
+    font-family: 'Newsreader Macron', var(--font-serif);
     font-size: clamp(1.35rem, 2.6vw, 1.95rem);
     font-weight: 550;
     letter-spacing: -0.02em;

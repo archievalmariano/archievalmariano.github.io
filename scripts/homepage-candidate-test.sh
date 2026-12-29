@@ -116,14 +116,14 @@ assert_grep   dist/about/index.html '>continued using it</a>.</p>'
 assert_count  dist/about/index.html 'href="https://www.instagram.com/theboredstoryteller/"' 1
 assert_nogrep dist/about/index.html 'href="https://www.instagram.com/theboredstoryteller/" target='
 
-# Projects: the pinned project leads, then DOGEAR, as matching feature cards.
+# Projects: the pinned project leads, then BÙ SHUŌ, then DOGEAR, as matching feature cards.
 # Slot 1 follows configuration in src/content/projects (the one `featured`
 # project, else the lowest `order`, among non-draft projects with `homepage`
-# and a `heroImage`); slot 2 is DOGEAR by editorial rule. The configuration
+# and a `heroImage`); slots 2 and 3 are BÙ SHUŌ and DOGEAR by editorial rule. The configuration
 # itself must be unambiguous: at most one pin, and the pin must be eligible.
 # Each card must link only to its own project, show that project's own
 # heroImage, and carry the same feature hierarchy (figure, one h4 = its name).
-for p in goto tools; do assert_nogrep "$H" "href=\"/desk/$p/\""; done
+for p in goto on-point modern-pda tools; do assert_nogrep "$H" "href=\"/desk/$p/\""; done
 if node -e '
   const fs = require("fs"), path = require("path");
   const [H, DIR] = process.argv.slice(1);
@@ -136,8 +136,9 @@ if node -e '
   if (pins.length > 1) fail("more than one project is pinned: " + pins.map((p) => p.slug).join(", "));
   if (pins.length && !eligible(pins[0])) fail(`pinned project ${pins[0].slug} is not homepage-eligible`);
   const lead = pins[0] ?? all.filter(eligible).sort((a, b) => a.order - b.order)[0];
-  const dogear = all.find((p) => p.slug === "dogear");
-  const expected = [lead, ...(dogear && eligible(dogear) && dogear !== lead ? [dogear] : [])];
+  const picks = ["bushuo", "dogear"].map((slug) => all.find((p) => p.slug === slug));
+  if (picks.some((p) => !p || !eligible(p))) fail("BÙ SHUŌ or DOGEAR is missing or not homepage-eligible");
+  const expected = [lead, ...picks.filter((p) => p !== lead)];
 
   const html = fs.readFileSync(H, "utf8");
   const row = html.match(/<section class="([^"]*)"[^>]*aria-label="Projects"[^>]*>([\s\S]*?)<\/section>/);
@@ -158,7 +159,7 @@ if node -e '
     const h4 = [...body.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((m) => m[1].trim());
     if (h4.length !== 1 || h4[0] !== p.name) fail(`${n} headings ${JSON.stringify(h4)}, expected ["${p.name}"]`);
   });
-' "$H" src/content/projects; then ok "Projects shows the pinned project then DOGEAR, each with its own image and matching feature markup"; else bad "Projects feature order, image, or hierarchy incorrect"; fi
+' "$H" src/content/projects; then ok "Projects shows the pinned project, BÙ SHUŌ, then DOGEAR, each with its own image and matching feature markup"; else bad "Projects feature order, image, or hierarchy incorrect"; fi
 
 # Work: two case studies, link after them; prototypes in Work, same tab.
 assert_grep   "$H" 'href="/work/digital-intelligence-dashboard/"'

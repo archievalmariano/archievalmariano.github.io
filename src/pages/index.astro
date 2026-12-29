@@ -98,7 +98,9 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 // ── DESK rows ───────────────────────────────────────────────────────────────
 type Featured = {
   title: string;
+  titleLang?: string;
   subtitle?: string;
+  subtitleLang?: string;
   description: string;
   meta?: string;
   href: string;
@@ -114,14 +116,16 @@ type Row = {
   href?: string; // only for published destinations
   linkLabel?: string;
   featured?: Featured;
-  additional?: Featured;
+  additional?: Featured[];
 };
 
 // Projects: data-driven featured project.
 const eligibleProjects = projects.filter((p) => p.data.homepage && p.data.heroImage); // sorted by `order`
 const featuredProject = eligibleProjects.find((p) => p.data.featured) ?? eligibleProjects[0];
-// The homepage shows exactly two projects: the pinned one, then DOGEAR.
-const secondProject = eligibleProjects.find((p) => p.data.slug === 'dogear' && p !== featuredProject);
+// The homepage shows exactly three projects: the pinned one, then BÙ SHUŌ and DOGEAR.
+const additionalProjects = ['bushuo', 'dogear'].map((slug) =>
+  eligibleProjects.find((p) => p.data.slug === slug && p !== featuredProject)
+);
 
 // Optional presentation hints, used only if one of these projects becomes the
 // featured one: frame an existing, unmodified photograph to its screen (crop
@@ -140,7 +144,9 @@ function projectFeature(project: (typeof eligibleProjects)[number] | undefined):
   const f = framing[d.slug];
   return {
     title: d.name,
+    titleLang: d.nameLang,
     subtitle: d.subtitle && d.subtitle !== d.name ? d.subtitle : undefined,
+    subtitleLang: d.subtitleLang,
     description: d.purpose,
     meta: d.facts.join(' · '),
     href: `/desk/${d.slug}/`,
@@ -215,7 +221,7 @@ const rows: Row[] = [
     href: '/desk/projects/',
     linkLabel: 'All projects',
     featured: projectFeature(featuredProject),
-    additional: projectFeature(secondProject),
+    additional: additionalProjects.map(projectFeature).filter((f) => f !== undefined),
   },
 ];
 for (const c of deskCollections) {
@@ -297,7 +303,7 @@ const photoVars = `--inv-stack:${invStack};--solve:${1 / (invTall + invStack)}`;
               </div>
               {r.featured && (
                 <div class="qs-row__features">
-                  {[r.featured, r.additional].map((feature) => feature && (
+                  {[r.featured, ...(r.additional ?? [])].map((feature) => (
                     <article class:list={['qs-feature', { 'qs-feature--text': !feature.image }]}>
                       {feature.image && (
                         <figure class:list={['qs-feature__figure', { 'qs-frame': feature.frame }]} style={feature.frame}>
@@ -305,15 +311,15 @@ const photoVars = `--inv-stack:${invStack};--solve:${1 / (invTall + invStack)}`;
                         </figure>
                       )}
                       <div class="qs-feature__text">
-                        <h4>{feature.title}</h4>
-                        {feature.subtitle && <p class="qs-feature__subtitle">{feature.subtitle}</p>}
+                        <h4 lang={feature.titleLang}>{feature.title}</h4>
+                        {feature.subtitle && <p class="qs-feature__subtitle" lang={feature.subtitleLang}>{feature.subtitle}</p>}
                         {feature.description && feature.description !== feature.subtitle && (
                           <p class="qs-feature__desc">{feature.description}</p>
                         )}
                         {feature.meta && <p class="qs-meta">{feature.meta}</p>}
                         <p class="qs-go">
                           <a href={feature.href}>
-                            {feature.linkLabel}
+                            {feature.titleLang ? <>Open <span lang={feature.titleLang}>{feature.title}</span></> : feature.linkLabel}
                             {feature.linkLabel === 'Read' && <span class="visually-hidden"> {feature.title}</span>}
                             <span aria-hidden="true"> →</span>
                           </a>

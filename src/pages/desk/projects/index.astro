@@ -18,7 +18,7 @@ const rest = projects.filter((p) => p !== featured);
 
 <BaseLayout
   title="Projects — Independent Apps & Experiments | Archieval Mariano"
-  description="Independent applications, utilities, and experiments, including Taya, a bill-splitting web app, and GOTO, DOGEAR, ON POINT, Modern PDA, and Tools for XTEINK X4 and X4 Pro running CrossPoint Reader. Device support varies."
+  description="Independent applications, utilities, and experiments, including Taya, a bill-splitting web app, and BÙ SHUŌ, DOGEAR, ON POINT, GOTO, Modern PDA, and Tools for XTEINK X4 and X4 Pro running CrossPoint Reader. Device support varies."
 >
   <section class="wrap page-head">
     <p class="page-head__chapter"><span>Desk</span>Projects</p>
@@ -96,7 +96,7 @@ const rest = projects.filter((p) => p !== featured);
                 )}
               </div>
               <div class="desk-panel__body">
-                <h2 class="desk-panel__name">{project.data.name}</h2>
+                <h2 class="desk-panel__name" lang={project.data.nameLang}>{project.data.name}</h2>
                 <p class="desk-panel__purpose">{project.data.purpose}</p>
                 <ul class="desk-panel__facts">
                   {project.data.facts.map((fact) => (

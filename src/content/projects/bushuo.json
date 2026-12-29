@@ -1,0 +1,15 @@
+{
+  "name": "BÙ SHUŌ",
+  "nameLang": "zh-Latn-pinyin",
+  "subtitle": "不说",
+  "subtitleLang": "zh-Hans",
+  "slug": "bushuo",
+  "purpose": "A small set of Mandarin flashcards for e-ink, made for touch.",
+  "facts": ["XTEINK X4 Pro", "51 cards, ten sentences", "Released in v1.8.0"],
+  "heroImage": "../../assets/photos/bushuo-01-card-x4pro.jpg",
+  "heroAlt": "An XTEINK X4 Pro showing the answer side of a BÙ SHUŌ card: 我们, wǒmen, we; us.",
+  "status": "active",
+  "order": 1,
+  "featured": false,
+  "draft": false
+}
