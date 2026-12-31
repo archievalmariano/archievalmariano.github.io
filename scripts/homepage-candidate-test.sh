@@ -91,8 +91,8 @@ assert_production
 
 # Approved copy, reproduced exactly (apostrophes are ’, U+2019).
 for line in \
-  "Have you heard of AI? Not that one." \
-  "I work with AI. Audience intelligence, that is. Turning insight into better digital work." \
+  "Making sense of things. Making things that make sense." \
+  "I write, strategize, and build digital things. Sometimes for a living, sometimes because I can’t leave an idea alone." \
   "Things from my digital desk that I’ve decided to share. Some can be useful, definitely specific, and occasionally unnecessary." \
   "Independent applications, utilities, and experiments." \
   "Notes on objects I’ve lived with as they turn from purchases into artifacts (and sometimes back)." \
@@ -106,6 +106,11 @@ for line in \
   "These are not launched products or claims of measured outcomes."; do
   assert_grep "$H" "$line"
 done
+assert_nogrep "$H" "Have you heard of AI?"               # superseded hero headline
+assert_nogrep "$H" "Audience intelligence, that is"      # superseded hero statement
+if grep -Eq '<a href="#qs-work"[^>]*>Explore my work' "$H"; then ok "hero links to the Work section"; else bad "hero Work link missing or incorrect"; fi
+if grep -Eq '<a href="#qs-desk"[^>]*>Explore my desk' "$H"; then ok "hero links to the Desk section"; else bad "hero Desk link missing or incorrect"; fi
+assert_count  "$H" 'id="qs-desk"' 1
 assert_nogrep "$H" "Across strategy, content, analytics"   # superseded hero paragraph
 assert_nogrep "$H" "pretending to be a photographer"       # superseded Away subheading
 # Instagram links: exact destination, same tab, one on Home and one on About.

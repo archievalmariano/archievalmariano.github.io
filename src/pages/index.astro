@@ -163,8 +163,8 @@ function projectFeature(project: (typeof eligibleProjects)[number] | undefined):
 // Do not paraphrase.
 const copy = {
   hero: {
-    headline: 'Have you heard of AI? Not that one.',
-    statement: 'I work with AI. Audience intelligence, that is. Turning insight into better digital work.',
+    headline: 'Making sense of things. Making things that make sense.',
+    statement: 'I write, strategize, and build digital things. Sometimes for a living, sometimes because I can’t leave an idea alone.',
   },
   desk: {
     intro:
@@ -263,7 +263,7 @@ const photoVars = `--inv-stack:${invStack};--solve:${1 / (invTall + invStack)}`;
       <p class="qs-intro__statement">{copy.hero.statement}</p>
       <p class="qs-links">
         <a href="#qs-work">Explore my work <span aria-hidden="true">→</span></a>
-        <a href="/about/">A little about me <span aria-hidden="true">→</span></a>
+        <a href="#qs-desk">Explore my desk <span aria-hidden="true">→</span></a>
       </p>
     </div>
     <figure class="qs-intro__portrait">
@@ -280,7 +280,7 @@ const photoVars = `--inv-stack:${invStack};--solve:${1 / (invTall + invStack)}`;
   </section>
 
   <!-- 2 · Desk -->
-  <section class="qs-section qs-desk" aria-labelledby="qs-desk-title">
+  <section class="qs-section qs-desk" id="qs-desk" aria-labelledby="qs-desk-title">
     <div class="qs-wrap">
       <header class="qs-section__head">
         <h2 id="qs-desk-title"><a href="/desk/">Desk</a></h2>
