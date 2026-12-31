@@ -11,14 +11,13 @@ interface Props {
   type?: 'website' | 'article';
   ogImage?: ImageMetadata;
   ogImageAlt?: string;
-  twitterImageAlt?: string;
   publishedTime?: string;
   modifiedTime?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
 
-const { title, description, type, ogImage, ogImageAlt, twitterImageAlt, publishedTime, modifiedTime, jsonLd, noindex } =
+const { title, description, type, ogImage, ogImageAlt, publishedTime, modifiedTime, jsonLd, noindex } =
   Astro.props;
 ---
 
@@ -31,7 +30,6 @@ const { title, description, type, ogImage, ogImageAlt, twitterImageAlt, publishe
       type={type}
       ogImage={ogImage}
       ogImageAlt={ogImageAlt}
-      twitterImageAlt={twitterImageAlt}
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
       jsonLd={jsonLd}

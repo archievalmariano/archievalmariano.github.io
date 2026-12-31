@@ -13,7 +13,6 @@ interface Props {
   type?: 'website' | 'article';
   ogImage?: ImageMetadata; // optional per-article social image; falls back to the global image
   ogImageAlt?: string;
-  twitterImageAlt?: string; // optional; emits twitter:image:alt only when set
   publishedTime?: string; // ISO date, articles only
   modifiedTime?: string; // ISO date, articles only
   jsonLd?: Record<string, unknown>; // optional structured data (schema.org)
@@ -26,7 +25,6 @@ const {
   type = 'website',
   ogImage: ogOverride,
   ogImageAlt,
-  twitterImageAlt,
   publishedTime,
   modifiedTime,
   jsonLd,
@@ -78,7 +76,7 @@ const jsonLdSafe = jsonLd
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageURL} />
-{twitterImageAlt && <meta name="twitter:image:alt" content={twitterImageAlt} />}
+{!ogOverride && <meta name="twitter:image:alt" content={ogImage.alt} />}
 
 <meta name="theme-color" content="#f4f0e5" />
 

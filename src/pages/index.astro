@@ -24,8 +24,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { artifactsIntro, deskCollections, isPublished, type DeskCollectionKey } from '../data/desk';
 import { siteLinks } from '../data/site';
 import { hasCaseStudy } from '../utils/work';
-// Homepage sharing card (1200×630): the name in Inter on --paper, beside the photograph.
-import sharingCard from '../assets/og/home-sharing-card.jpg';
 import portrait from '../assets/photos/archieval-portrait.jpg';
 import taipeiStreet from '../assets/photos/about-taipei-street.jpg';
 import baywalkCat from '../assets/photos/about-baywalk-cat.jpg';
@@ -38,7 +36,6 @@ import pinnedTravelShot from '../assets/prototypes/pinned-travel-mobile.jpg';
 const HOME_CASE_STUDIES = 2;
 
 // ── Existing copy reused from the previous homepage, About, and Work pages ──
-const sharingCardAlt = 'Archieval Mariano, seen from behind, overlooking the Singapore skyline.';
 const portraitAlt = 'Archieval Mariano seated at a table, resting his face on one hand';
 const closing = {
   title: 'What happened IRL could not possibly fit in a two-page CV.',
@@ -257,9 +254,6 @@ const photoVars = `--inv-stack:${invStack};--solve:${1 / (invTall + invStack)}`;
 <BaseLayout
   title="Archieval Mariano | Strategy, Communications, and Digital Experiences"
   description={copy.hero.statement}
-  ogImage={sharingCard}
-  ogImageAlt={sharingCardAlt}
-  twitterImageAlt={sharingCardAlt}
 >
 <div class="qs">
   <!-- 1 · Introduction -->

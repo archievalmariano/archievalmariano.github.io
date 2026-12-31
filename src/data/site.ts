@@ -1,6 +1,8 @@
 // Site-wide editable content and links, kept out of components so copy can be
 // updated in one place without touching presentation.
 
+import sharingCard from '../assets/og/home-sharing-card.jpg';
+
 export const siteLinks = {
   email: 'hello@archievalmariano.com',
   linkedin: 'https://www.linkedin.com/in/archievalmariano/',
@@ -15,10 +17,10 @@ export const ga4Id = 'G-YQ3HPJ2GJZ';
 // Default social preview image (Open Graph / Twitter). `path` is resolved to an
 // absolute URL against `site` in BaseHead, so it's not hardcoded per page.
 export const ogImage = {
-  path: '/og-services-photo.png',
-  width: 1200,
-  height: 630,
-  alt: 'Archieval Mariano overlooking the Singapore skyline, with audience intelligence, digital strategy and growth, and content and digital operations.',
+  path: sharingCard.src,
+  width: sharingCard.width,
+  height: sharingCard.height,
+  alt: 'Archieval Mariano, seen from behind, overlooking the Singapore skyline.',
 };
 
 export const hero = {
